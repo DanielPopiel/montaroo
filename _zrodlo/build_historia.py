@@ -70,6 +70,8 @@ PL_JS = [
 ]
 
 
+FORM_ID = {'en': '204933044841219500', 'pl': '204934741335475713'}  # MailerLite: Waitlist EN / Waitlist PL
+
 def czytaj(p): return open(p, encoding='utf-8').read()
 def pisz(p, s):
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -137,6 +139,11 @@ EXTRA_CSS = '''
 .wl.done .wl-msg{background:var(--noc);color:var(--piasek);padding:14px 16px;border-radius:14px 14px 14px 4px;margin:0}
 .wl-note a,footer a{color:var(--cichy);text-underline-offset:3px}footer a:hover{color:var(--noc)}
 .stage .np{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){
+ main{grid-template-columns:minmax(0,1fr)}
+ .rozd{min-width:0}
+ .rozd button{flex:1 1 auto;min-width:0;padding:7px 4px}
+}
 '''
 
 
@@ -154,6 +161,16 @@ def strona(lang):
     v = {f: hashp(os.path.join(AH, f)) for f in ('historia.css', jsname, 'haczyk.js', 'haczyk.css')}
     hb, hv = pre + 'assets/historia/', pre + 'assets/video/'
     ok, err, bad = (json.dumps(L[k], ensure_ascii=False) for k in ('f_ok', 'f_err', 'f_bad'))
+    beta_msg = json.dumps({'en': 'Code accepted. Your download is starting.', 'pl': 'Kod przyjęty. Pobieranie rusza.'}[lang], ensure_ascii=False)
+    beta_js = ''
+    bp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'beta_dostep.json')
+    if os.path.exists(bp):   # trik „kod testera w polu e-mail” – patrz beta_kod.py; bez pliku nic nie robi
+        beta_js = ('window.BETA=' + open(bp).read().strip() + ';\n'
+            "async function betaOtworz(k){try{const B=window.BETA,u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),"
+            "km=await crypto.subtle.importKey('raw',new TextEncoder().encode(k.toLowerCase().replace(/\\s+/g,'')),'PBKDF2',false,['deriveKey']),"
+            "key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(B.s),iterations:B.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']),"
+            "url=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(B.i)},key,u(B.c))),"
+            "a=document.createElement('a');a.href=url;a.download='';document.body.appendChild(a);a.click();a.remove();return true}catch(_){return false}}\n")
     chips = ''.join(f'<li>{c}</li>' for c in P['chips'])
     rozd = ''.join(f'<button type="button" data-t="{t}">{n}</button>' for t, n in zip(CZASY, P['rozd']))
     return f'''<!doctype html>
@@ -187,7 +204,7 @@ def strona(lang):
   <h1>{P['h']}</h1>
   <p class="lead">{P['lead']}</p>
   <ul class="chips">{chips}</ul>
-  <form class="wl" id="wl" action="https://assets.mailerlite.com/jsonp/2795574/forms/204133928705984083/subscribe" method="post" novalidate>
+  <form class="wl" id="wl" action="https://assets.mailerlite.com/jsonp/2795574/forms/{FORM_ID[lang]}/subscribe" method="post" novalidate>
    <div class="wl-row"><label class="hp" for="wl-e">{L['f_label']}</label><input id="wl-e" type="email" name="fields[email]" placeholder="{L['f_label']}" autocomplete="email" required><button type="submit">{P['f_btn']}</button></div>
    <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
    <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
@@ -206,17 +223,18 @@ def strona(lang):
   <p class="cap"><span>{P['cap']}</span></p>
  </div>
 </main>
-<footer><b>{L['tagline']}</b><span>© 2026 Montaroo · {L.get('legal', '')}</span></footer>{cb_html}
+<footer><b>{L['tagline']}</b><span>© 2026 Montaroo · {L.get('legal', '')}{(' · <a href="#" id="cs">' + L['c_set'] + '</a>') if cb_html else ''}</span></footer>{cb_html}
 <audio id="aud" src="{hb}historia-muzyka.mp3" preload="auto"></audio>
 <script>window.HB={json.dumps(hb)};window.HV={json.dumps(hv)};</script>
 <script src="{hb}{jsname}?v={v[jsname]}" defer></script>
 <script src="{hb}haczyk.js?v={v['haczyk.js']}" defer></script>
 <script>
-const MSG={{ok:{ok},err:{err},bad:{bad}}};
-(()=>{{
+const MSG={{ok:{ok},err:{err},bad:{bad},beta:{beta_msg}}};
+{beta_js}(()=>{{
  const f=document.getElementById('wl'),m=document.getElementById('wl-m'),e=document.getElementById('wl-e'),b=f.querySelector('button');
  f.addEventListener('submit',async ev=>{{ev.preventDefault();m.className='wl-msg';m.textContent='';
   if(f.website.value)return;
+  if(window.BETA&&e.value.trim()&&!e.value.includes('@')&&await betaOtworz(e.value)){{m.textContent=MSG.beta;e.value='';return}}
   if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{{2,}}$/.test(e.value.trim())){{m.className='wl-msg err';m.textContent=MSG.bad;e.focus();return}}
   b.disabled=true;
   try{{const r=await fetch(f.action,{{method:'POST',body:new FormData(f),headers:{{Accept:'application/json'}}}});const j=await r.json().catch(()=>({{}}));
@@ -235,5 +253,11 @@ if __name__ == '__main__':
     for k in ('en', 'pl'):
         out = os.path.join(ROOT, 'index.html' if k == 'en' else 'pl/index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, 'w', encoding='utf-8', newline='\n').write(strona(k))
+        html = strona(k)
+        import nowa_wersja   # nowa wersja strony (nowa_wersja.py): film v2, hak-pytanie w kadrze, porównanie, FAQ
+        jn = 'historia.js' if k == 'en' else 'historia.pl.js'
+        js2 = os.path.join(AH, jn.replace('.js', '.v2.js'))
+        pisz(js2, czytaj(os.path.join(AH, jn)).replace('film-20s-${f}', 'film-20s-${f}-v2'))
+        html = nowa_wersja.ulepsz(html, k, '' if k == 'en' else '../', hashp(js2))
+        open(out, 'w', encoding='utf-8', newline='\n').write(html)
         print('ok', out)
