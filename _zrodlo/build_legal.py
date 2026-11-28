@@ -19,7 +19,7 @@ DOCS = {
 # ------------------------------------------------------------------ PRIVACY EN
 ('privacy', 'en'): dict(
  path='privacy/', title='Privacy policy', desc='How Montaroo handles your data: the app edits on your PC and uploads nothing.',
- short='Montaroo edits your films on your own computer. Your clips, photos and music are not uploaded anywhere, there is no account to create, and the app does not send usage data. The website has no cookies and no trackers.',
+ short='Montaroo edits your films on your own computer. Your clips, photos and music are not uploaded anywhere, there is no account to create, and the app does not send usage data. The website uses no cookies by default; an optional advertising cookie (Meta Pixel) is set only if you accept it.',
  body=f'''
 <h2>1. Who is responsible</h2>
 <p>The controller of your personal data is {OWNER_EN} (“we”). Contact: {M}.</p>
@@ -31,7 +31,7 @@ DOCS = {
 <p><b>Installation and updates through Microsoft Store.</b> If you get Montaroo from Microsoft Store, Microsoft handles the download, licence, payment and updates as a separate controller under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>. Microsoft shares with us only aggregated reports (for example the number of installs per country) and, if you choose to write one, your public review.</p>
 
 <h2>3. This website</h2>
-<p>montaroo.com has no cookies, no analytics and no advertising trackers. Fonts and videos are served from our own site.</p>
+<p>montaroo.com sets no cookies and runs no analytics by default. If you click “Accept” in the cookie notice, we load the Meta Pixel (Meta Platforms Ireland Ltd.), which uses cookies to measure the results of our ads and to show them to people likely to be interested; it records your visit and, after sign-up, that a sign-up happened (not your email address). If you click “Decline”, nothing is loaded. You can change your mind by clearing this site’s data in your browser. Fonts and videos are served from our own site.</p>
 <p>The site is hosted by GitHub Pages (GitHub, Inc.). Like any web server, GitHub records technical data such as your IP address and browser type when you open a page, to deliver the page and protect the service. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
 
 <h2>4. When you write to us</h2>
@@ -53,7 +53,7 @@ DOCS = {
 # ------------------------------------------------------------------ PRIVACY PL
 ('privacy', 'pl'): dict(
  path='pl/prywatnosc/', title='Polityka prywatności', desc='Jak Montaroo traktuje twoje dane: aplikacja montuje na twoim komputerze i niczego nie wysyła.',
- short='Montaroo montuje filmy na twoim komputerze. Twoje nagrania, zdjęcia i muzyka nigdzie nie są wysyłane, nie trzeba zakładać konta, a aplikacja nie wysyła danych o użytkowaniu. Strona nie używa cookies ani narzędzi śledzących.',
+ short='Montaroo montuje filmy na twoim komputerze. Twoje nagrania, zdjęcia i muzyka nigdzie nie są wysyłane, nie trzeba zakładać konta, a aplikacja nie wysyła danych o użytkowaniu. Strona domyślnie nie używa cookies; opcjonalne reklamowe cookie (piksel Meta) włączamy tylko za twoją zgodą.',
  body=f'''
 <h2>1. Kto odpowiada za dane</h2>
 <p>Administratorem twoich danych osobowych jest {OWNER_PL} („my”). Kontakt: {M}.</p>
@@ -65,7 +65,7 @@ DOCS = {
 <p><b>Instalacja i aktualizacje przez Microsoft Store.</b> Jeśli pobierasz Montaroo z Microsoft Store, pobieranie, licencję, płatność i aktualizacje obsługuje Microsoft jako osobny administrator, według <a href="https://privacy.microsoft.com/pl-pl/privacystatement">Oświadczenia o ochronie prywatności firmy Microsoft</a>. Microsoft przekazuje nam tylko zbiorcze raporty (np. liczbę instalacji w danym kraju) i, jeśli ją napiszesz, twoją publiczną opinię.</p>
 
 <h2>3. Ta strona</h2>
-<p>montaroo.com nie używa plików cookies, narzędzi analitycznych ani reklamowych. Fonty i filmy ładują się z naszej strony.</p>
+<p>montaroo.com domyślnie nie zapisuje plików cookies i nie używa analityki. Jeśli klikniesz „Zgadzam się” w komunikacie o cookies, ładujemy piksel Meta (Meta Platforms Ireland Ltd.), który używa cookies do mierzenia skuteczności reklam i pokazywania ich osobom, które mogą być zainteresowane; zapisuje twoją wizytę i, po zapisie na listę, samo zdarzenie zapisu (nie twój adres e-mail). Jeśli klikniesz „Odrzucam”, nic się nie ładuje. Zgodę możesz cofnąć, czyszcząc dane tej strony w przeglądarce. Fonty i filmy ładują się z naszej strony.</p>
 <p>Stronę hostuje GitHub Pages (GitHub, Inc.). Jak każdy serwer, GitHub zapisuje przy otwarciu strony dane techniczne, np. adres IP i typ przeglądarki, żeby ją wyświetlić i chronić usługę. Szczegóły: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
 
 <h2>4. Gdy do nas piszesz</h2>
