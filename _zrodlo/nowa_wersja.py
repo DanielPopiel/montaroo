@@ -17,6 +17,7 @@ def ulepsz(s, lang='pl', pre='../', v2='1', podglad=False):
     s = re.sub(r'<link[^>]*haczyk\.css[^>]*>', '', s)
     s = re.sub(r'<script[^>]*haczyk\.js[^>]*></script>\n?', '', s)
     for x, y in T['zam']: rep(x, y)
+    s = re.sub(r'(<h1 id="h1">.*?</h1>)', lambda m: m.group(1) + '\n  <p class="lm">' + T['lm'] + '</p>', s, count=1, flags=re.S)
     rep('</div>\n  <p class="cap">', f'</div>\n  <button type="button" class="pf" id="pf">{T["pf"]}</button>\n  <p class="cap">')
 
     pass
@@ -75,6 +76,8 @@ def ulepsz(s, lang='pl', pre='../', v2='1', podglad=False):
 .cta2{{display:block;text-align:center;margin-top:22px;background:var(--ochra);color:#FFFBF4;font:700 17px Inter,sans-serif;padding:16px;border-radius:14px;text-decoration:none}}
 #fd{{border:0;padding:0;background:#000;border-radius:14px;max-width:min(92vw,1000px)}}#fd::backdrop{{background:#000c}}#fd video{{display:block;width:100%;max-height:85vh}}
 #fdx{{position:absolute;right:8px;top:6px;z-index:2;background:#000a;color:#fff;border:0;font-size:26px;width:40px;height:40px;border-radius:50%}}
+.lm{{display:none}}@media(max-width:900px){{.lm{{display:block;order:3;margin:-6px 0 14px;font:400 17px/1.45 Inter,sans-serif;color:var(--cichy)}}.lm b{{color:var(--noc)}}.wl{{order:4;margin-bottom:20px}}.scena{{order:5}}.lead{{order:6}}.chips{{order:7}}}}
+@media(max-width:600px){{body:has(.cb.on){{padding-top:84px}}}}
 @media(max-width:900px){{.kto{{grid-template-columns:1fr;gap:20px}}.nx{{padding-top:30px;padding-bottom:30px}}}}
 @media(max-width:700px){{.cr.gl{{display:none}}.cr{{grid-template-columns:1fr;padding:12px 0 6px}}.cr>span{{padding:3px 16px;font-size:14px}}
  .cr .cl{{font-size:15px;padding-bottom:6px}}.cr>span[data-m]::before{{content:attr(data-m);display:block;font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:1px}}
@@ -115,6 +118,7 @@ TXT = {
        ('<p class="wl-note">Mail powitalny teraz, potem jeden, gdy ruszy beta na Windows. Bez spamu, wypisujesz się jednym kliknięciem.',
         '<p class="wl-note"><b>Pierwsi testerzy dostaną program przed premierą.</b> Od razu przyjdzie mail powitalny. Bez spamu, wypisujesz się jednym kliknięciem.')],
   pf='▶ Zobacz cały film z USA (20 s)',
+  lm='<b>Montaroo zmontuje go za ciebie.</b> Wrzucasz folder z nagraniami, dostajesz gotowy film.',
   wiersze=[('Co dostajesz', 'Pełny film z całego wyjazdu', 'Skrót 15 s, 90 s albo dłuższy film', 'Film z wybranych ujęć'),
            ('Rozdziały po dniach i mapa trasy', '+Tak', '-Nie', '-Nie'),
            ('Kolejność wyjazdu', '+Zawsze chronologicznie', 'Program wybiera ujęcia', 'Może zmienić kolejność klipów'),
@@ -148,6 +152,7 @@ TXT = {
        ('<p class="wl-note">A welcome email now, then one when the Windows beta opens. No spam, unsubscribe any time.',
         '<p class="wl-note"><b>The first testers get the app before launch.</b> A welcome email arrives right away. No spam, unsubscribe any time.')],
   pf='▶ Watch the full USA film (20 s)',
+  lm='<b>Montaroo edits it for you.</b> Drop in a folder of clips, get a finished film.',
   wiersze=[('What you get', 'A full film of the whole trip', 'A 15 s or 90 s highlight, or a longer cut', 'A video from selected shots'),
            ('Chapters by day and a route map', '+Yes', '-No', '-No'),
            ('Order of the trip', '+Always chronological', 'The app picks the shots', 'May change the clip order'),
