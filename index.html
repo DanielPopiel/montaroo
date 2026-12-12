@@ -33,6 +33,7 @@
 .wl.done{margin-bottom:8px}
 .wl.done .wl-row,.wl.done .wl-note{display:none}
 .wl.done .wl-msg{background:var(--noc);color:var(--piasek);padding:14px 16px;border-radius:14px 14px 14px 4px;margin:0}
+.wl.done .wl-msg a{color:var(--piasek);text-decoration:underline;text-underline-offset:3px}
 .wl-note a,footer a{color:var(--cichy);text-underline-offset:3px}footer a:hover{color:var(--noc)}
 .stage .np{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){
@@ -48,16 +49,16 @@
 </a><a class="lang" href="pl/" hreflang="pl">PL</a></header>
 <main>
  <div class="txt">
-  <p class="k">Looking for beta testers · Windows</p>
+  <p class="k">Free beta · Windows 10/11</p>
   <h1 id="h1">Hundreds of trip clips. <em>Not a single film?</em></h1>
   <p class="lm"><b>Montaroo edits it for you.</b> Drop in a folder of clips, get a finished film.</p>
   <p class="lead"><b>Montaroo edits it for you.</b> Drop in the folder of GoPro, DJI and phone clips. Montaroo watches every one, picks the best moments and cuts them to the music, with chapters, a route map and titles. Offline, on your Windows PC.</p>
   <ul class="chips"><li>No account</li><li>Runs offline</li><li>Free beta</li></ul>
   <form class="wl" id="wl" action="https://assets.mailerlite.com/jsonp/2795574/forms/204933044841219500/subscribe" method="post" novalidate>
-   <div class="wl-row"><label class="hp" for="wl-e">Your email</label><input id="wl-e" type="email" name="fields[email]" placeholder="Your email" autocomplete="email" required><button type="submit">I want to test it</button></div>
+   <div class="wl-row"><label class="hp" for="wl-e">Your email</label><input id="wl-e" type="email" name="fields[email]" placeholder="Your email" autocomplete="email" required><button type="submit">Download free</button></div>
    <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
    <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
-   <p class="wl-note"><b>The first testers get the app before launch.</b> A welcome email arrives right away. No spam, unsubscribe any time. <a href="/privacy/">Privacy</a></p>
+   <p class="wl-note"><b>Beta for Windows 10/11 (zip file, 670 MB).</b> Enter your email and the download starts right away, with a welcome email of tips. No spam, unsubscribe any time. <a href="/privacy/">Privacy</a></p>
    <p class="wl-msg" id="wl-m" role="status" aria-live="polite"></p>
   </form>
  </div>
@@ -91,10 +92,10 @@
  <p class="k">Before you sign up</p>
  <h2>The short version</h2>
  <details open><summary>How much does it cost?</summary><p>The beta is free. After launch Montaroo will be a <b>one-time purchase, no subscription</b>. People on the list get a launch price, and testers who fill in a short survey get <b>50% off</b> the full version.</p></details>
- <details><summary>When does the beta start?</summary><p>Early 2027. People on the list get the invitation first.</p></details>
- <details><summary>What computer do I need?</summary><p>A Windows PC. We’ll share the exact requirements with the beta invitation.</p></details>
+ <details><summary>How do I install it?</summary><p>Unzip the download (right-click → “Extract All”) and double-click <b>Montaroo</b>. Nothing to install. The app isn’t digitally signed yet, so Windows may show “Windows protected your PC” – click <b>More info → Run anyway</b>.</p></details>
+ <details><summary>What computer do I need?</summary><p>Windows 10 or 11 (64-bit), Chrome or Edge, and a few GB of free space for projects. A graphics card speeds up saving the film but isn’t required. In the beta everything is unlocked until 31 Jan 2027, 4K included.</p></details>
  <details><summary>Do you upload my clips anywhere?</summary><p>No. Montaroo works offline, your clips never leave your computer.</p></details>
- <a class="cta2" href="#wl-e">I want to test it</a>
+ <a class="cta2" href="#wl-e">Download free</a>
 </section>
 <dialog id="fd"><button type="button" id="fdx" aria-label="Close">×</button><video controls playsinline preload="none" poster="assets/video/film-20s-16x9-v2.jpg" src="assets/video/film-20s-16x9-v2.mp4"></video></dialog>
 <style>
@@ -155,7 +156,8 @@ document.getElementById('fdx').onclick=()=>{d.querySelector('video').pause();d.c
 <script>window.HB="assets/historia/";window.HV="assets/video/";</script>
 <script src="assets/historia/historia.v2.js?v=9daa7675" defer></script>
 <script>
-const MSG={ok:"You’re on the list. A welcome email is on its way (check Promotions or Spam if you don’t see it).",err:"That didn’t go through. Check the address or write to hello@montaroo.com.",bad:"Enter a valid email address.",beta:"Code accepted. Your download is starting."};
+const MSG={ok:"You’re on the list. A welcome email is on its way (check Promotions or Spam if you don’t see it).",err:"That didn’t go through. Check the address or write to hello@montaroo.com.",bad:"Enter a valid email address.",beta:"Code accepted. Your download is starting.",dl:"<b>Your download is starting</b> (zip, 670 MB). Unzip it and double-click <b>Montaroo</b>. If Windows says “Windows protected your PC” → <b>More info → Run anyway</b>. Didn’t start? <a href=\"https://pub-5518ad395fe14d878b86f94b351fedf1.r2.dev/Montaroo-beta-k7q2x9r4.zip\" download>Download here</a>.",tel:"<b>You’re on the list.</b> Montaroo runs on a Windows PC – open montaroo.com on your computer and enter the same email, the download starts right away. <a href=\"https://pub-5518ad395fe14d878b86f94b351fedf1.r2.dev/Montaroo-beta-k7q2x9r4.zip\" download>Download anyway</a>"},DL="https://pub-5518ad395fe14d878b86f94b351fedf1.r2.dev/Montaroo-beta-k7q2x9r4.zip";
+function pobierz(){const a=document.createElement('a');a.href=DL;a.download='';document.body.appendChild(a);a.click();a.remove()}
 window.BETA={"s": "odvV2PmLMZbkslnm/4t6BA==", "i": "QaeEADCCfa4cY6Za", "c": "hi36lUplpg0PpCGyqxpuIQi/QtqTAGRPFiYzLaBTzp44Fp9KoButZ3DXJAusCH4hdHaHdbM7QdtuXYtu2SJGt2W1OCRDLaBQK7NHq4SHMK4tlxQ8BnYtXRdHMYW6lg==", "n": 150000};
 async function betaOtworz(k){try{const B=window.BETA,u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),km=await crypto.subtle.importKey('raw',new TextEncoder().encode(k.toLowerCase().replace(/\s+/g,'')),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(B.s),iterations:B.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']),url=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(B.i)},key,u(B.c))),a=document.createElement('a');a.href=url;a.download='';document.body.appendChild(a);a.click();a.remove();return true}catch(_){return false}}
 (()=>{
@@ -166,7 +168,8 @@ async function betaOtworz(k){try{const B=window.BETA,u=s=>Uint8Array.from(atob(s
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.value.trim())){m.className='wl-msg err';m.textContent=MSG.bad;e.focus();return}
   b.disabled=true;
   try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});const j=await r.json().catch(()=>({}));
-   if(r.ok&&j.success!==false){f.classList.add('done');m.textContent=MSG.ok;if(window.mlead)mlead()}else throw 0}
+   if(r.ok&&j.success!==false){const tel=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.userAgentData||{}).mobile;
+    f.classList.add('done');m.innerHTML=tel?MSG.tel:MSG.dl;if(!tel)pobierz();if(window.mlead)mlead()}else throw 0}
   catch(_){m.className='wl-msg err';m.textContent=MSG.err;b.disabled=false}
  });
 })();

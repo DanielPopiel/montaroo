@@ -110,13 +110,13 @@ document.getElementById('fdx').onclick=()=>{{d.querySelector('video').pause();d.
 
 TXT = {
  'pl': dict(
-  zam=[('<p class="k">Darmowa beta · Windows</p>', '<p class="k">Nabór testerów · Windows</p>'),
+  zam=[('<p class="k">Darmowa beta · Windows</p>', '<p class="k">Darmowa beta · Windows 10/11</p>'),
        ('<h1>Zamień nagrania z podróży w film. <em>Automatycznie.</em></h1>', '<h1 id="h1">Setki nagrań z wyjazdu. <em>Ani jednego filmu?</em></h1>'),
        ('<p class="lead">Wrzuć folder', '<p class="lead"><b>Montaroo zmontuje go za ciebie.</b> Wrzuć folder'),
        ('<li>Wersja darmowa</li>', '<li>Beta za darmo</li>'),
-       ('<button type="submit">Chcę wcześniejszy dostęp</button>', '<button type="submit">Zgłaszam się do testów</button>'),
+       ('<button type="submit">Chcę wcześniejszy dostęp</button>', '<button type="submit">Pobierz za darmo</button>'),
        ('<p class="wl-note">Mail powitalny teraz, potem jeden, gdy ruszy beta na Windows. Bez spamu, wypisujesz się jednym kliknięciem.',
-        '<p class="wl-note"><b>Pierwsi testerzy dostaną program przed premierą.</b> Od razu przyjdzie mail powitalny. Bez spamu, wypisujesz się jednym kliknięciem.')],
+        '<p class="wl-note"><b>Beta na Windows 10/11 (plik zip, 670 MB).</b> Podaj e-mail – pobieranie ruszy od razu, a mail powitalny przyjdzie z poradami. Bez spamu, wypisujesz się jednym kliknięciem.')],
   pf='▶ Zobacz cały film z USA (20 s)',
   lm='<b>Montaroo zmontuje go za ciebie.</b> Wrzucasz folder z nagraniami, dostajesz gotowy film.',
   wiersze=[('Co dostajesz', 'Pełny film z całego wyjazdu', 'Skrót 15 s, 90 s albo dłuższy film', 'Film z wybranych ujęć'),
@@ -136,21 +136,21 @@ TXT = {
   faq="""<p class="k">Zanim się zapiszesz</p>
  <h2>Krótko o tym, co ważne</h2>
  <details open><summary>Ile to kosztuje?</summary><p>Beta jest darmowa. Po premierze Montaroo będzie płatne <b>jednorazowo, bez abonamentu</b>. Osoby z listy dostaną cenę na start, a testerzy, którzy wypełnią krótką ankietę, <b>50% zniżki</b> na pełną wersję.</p></details>
- <details><summary>Kiedy ruszy beta?</summary><p>Na początku 2027 roku. Osoby z listy dostaną zaproszenie jako pierwsze.</p></details>
- <details><summary>Jaki komputer jest potrzebny?</summary><p>Komputer z Windows. Dokładne wymagania podamy razem z zaproszeniem do bety.</p></details>
+ <details><summary>Jak zainstalować?</summary><p>Rozpakuj pobrany zip (prawy przycisk → „Wyodrębnij wszystkie”) i kliknij dwa razy <b>Montaroo</b>. Nic nie trzeba instalować. Program nie ma jeszcze podpisu cyfrowego, więc Windows może pokazać „System Windows ochronił ten komputer” – kliknij <b>Więcej informacji → Uruchom mimo to</b>.</p></details>
+ <details><summary>Jaki komputer jest potrzebny?</summary><p>Windows 10 lub 11 (64-bit), przeglądarka Chrome albo Edge i kilka GB wolnego miejsca na projekty. Karta graficzna przyspiesza zapis filmu, ale nie jest wymagana. W becie do 31.01.2027 wszystko jest odblokowane, także 4K.</p></details>
  <details><summary>Czy moje nagrania gdzieś wysyłacie?</summary><p>Nie. Montaroo działa offline – nagrania nie opuszczają twojego komputera.</p></details>
- <a class="cta2" href="#wl-e">Zgłaszam się do testów</a>""",
+ <a class="cta2" href="#wl-e">Pobierz za darmo</a>""",
   zamknij='Zamknij',
   kh='<p class="k1">10 dni w USA · 1&nbsp;434 nagrania</p><p class="k2">Co z tego zrobi <em>Montaroo?</em></p><button type="button" data-d="1">▶ Pokaż z dźwiękiem</button><button type="button" class="k3" data-d="0">bez dźwięku</button>',
   lot='Ten rok: setki nagrań. <em>Żadnego filmu.</em>'),
  'en': dict(
-  zam=[('<p class="k">Free beta · Windows</p>', '<p class="k">Looking for beta testers · Windows</p>'),
+  zam=[('<p class="k">Free beta · Windows</p>', '<p class="k">Free beta · Windows 10/11</p>'),
        ('<h1>Turn your trip clips into a film. <em>Automatically.</em></h1>', '<h1 id="h1">Hundreds of trip clips. <em>Not a single film?</em></h1>'),
        ('<p class="lead">Drop in the folder', '<p class="lead"><b>Montaroo edits it for you.</b> Drop in the folder'),
        ('<li>Free version</li>', '<li>Free beta</li>'),
-       ('<button type="submit">Get early access</button>', '<button type="submit">I want to test it</button>'),
+       ('<button type="submit">Get early access</button>', '<button type="submit">Download free</button>'),
        ('<p class="wl-note">A welcome email now, then one when the Windows beta opens. No spam, unsubscribe any time.',
-        '<p class="wl-note"><b>The first testers get the app before launch.</b> A welcome email arrives right away. No spam, unsubscribe any time.')],
+        '<p class="wl-note"><b>Beta for Windows 10/11 (zip file, 670 MB).</b> Enter your email and the download starts right away, with a welcome email of tips. No spam, unsubscribe any time.')],
   pf='▶ Watch the full USA film (20 s)',
   lm='<b>Montaroo edits it for you.</b> Drop in a folder of clips, get a finished film.',
   wiersze=[('What you get', 'A full film of the whole trip', 'A 15 s or 90 s highlight, or a longer cut', 'A video from selected shots'),
@@ -170,10 +170,10 @@ TXT = {
   faq="""<p class="k">Before you sign up</p>
  <h2>The short version</h2>
  <details open><summary>How much does it cost?</summary><p>The beta is free. After launch Montaroo will be a <b>one-time purchase, no subscription</b>. People on the list get a launch price, and testers who fill in a short survey get <b>50% off</b> the full version.</p></details>
- <details><summary>When does the beta start?</summary><p>Early 2027. People on the list get the invitation first.</p></details>
- <details><summary>What computer do I need?</summary><p>A Windows PC. We’ll share the exact requirements with the beta invitation.</p></details>
+ <details><summary>How do I install it?</summary><p>Unzip the download (right-click → “Extract All”) and double-click <b>Montaroo</b>. Nothing to install. The app isn’t digitally signed yet, so Windows may show “Windows protected your PC” – click <b>More info → Run anyway</b>.</p></details>
+ <details><summary>What computer do I need?</summary><p>Windows 10 or 11 (64-bit), Chrome or Edge, and a few GB of free space for projects. A graphics card speeds up saving the film but isn’t required. In the beta everything is unlocked until 31 Jan 2027, 4K included.</p></details>
  <details><summary>Do you upload my clips anywhere?</summary><p>No. Montaroo works offline, your clips never leave your computer.</p></details>
- <a class="cta2" href="#wl-e">I want to test it</a>""",
+ <a class="cta2" href="#wl-e">Download free</a>""",
   zamknij='Close',
   kh='<p class="k1">10 days in the USA · 1,434 clips</p><p class="k2">What will <em>Montaroo</em> make of it?</p><button type="button" data-d="1">▶ Play with sound</button><button type="button" class="k3" data-d="0">without sound</button>',
   lot='This year: hundreds of clips. <em>No film.</em>'),

@@ -20,7 +20,7 @@ SITE = 'https://montaroo.com'
 FORM_ID = bh.FORM_ID
 
 T = {
- 'en': dict(base='/blog/', home='/', blog='Blog', blog_t='The Montaroo blog', join='Join the beta',
+ 'en': dict(base='/blog/', home='/', blog='Blog', blog_t='The Montaroo blog', join='Download free',
    idx_title='Montaroo blog · Editing travel videos without the timeline',
    idx_desc='Practical guides for turning GoPro, DJI drone and phone footage into a travel film you will actually watch. Written by the airline pilot who built Montaroo.',
    idx_h='Turn the footage you already have into films you’ll actually watch.',
@@ -29,12 +29,12 @@ T = {
    by_role='Airline pilot, maker of Montaroo',
    bio='I fly a Boeing 737 for a living and came back from every trip with hundreds of clips and no film. Montaroo is the app I built to fix that: it edits a whole trip on your Windows PC, offline. I test everything I write about on my own footage.',
    cta_k='Free beta · Windows', cta_h='Hundreds of clips and still no film?',
-   cta_p='Montaroo watches every clip, picks the best moments and cuts them to the music, with chapters by day and a route map. Offline, on your PC. Join the beta and get our one-page trip filming checklist (PDF) right away.',
-   f_label='Your email', f_btn='Get the beta', f_note='The checklist comes in the welcome email, the beta invite later. No spam, unsubscribe any time. <a href="/privacy/">Privacy</a>',
+   cta_p='Montaroo watches every clip, picks the best moments and cuts them to the music, with chapters by day and a route map. Offline, on your PC. Enter your email and the download starts right away – the welcome email brings our one-page trip filming checklist (PDF).',
+   f_label='Your email', f_btn='Download free', f_note='Beta for Windows 10/11 (zip, 670 MB). The checklist comes in the welcome email. No spam, unsubscribe any time. <a href="/privacy/">Privacy</a>',
    ok='Check your inbox – we’ve sent you a welcome email 🦘', err='Something went wrong. Please try again in a moment.', bad='That email doesn’t look right.',
    more='More from the blog', all='All articles', crumbs='Breadcrumb', other='PL', other_l='Polski', lang_name='en_US',
-   fmt=lambda d: d.strftime('%-d %B %Y')),
- 'pl': dict(base='/pl/blog/', home='/pl/', blog='Blog', blog_t='Blog Montaroo', join='Dołącz do bety',
+   fmt=lambda d: f"{d.day} {d.strftime('%B %Y')}"),
+ 'pl': dict(base='/pl/blog/', home='/pl/', blog='Blog', blog_t='Blog Montaroo', join='Pobierz za darmo',
    idx_title='Blog Montaroo · Montaż filmów z podróży bez siedzenia nad osią czasu',
    idx_desc='Praktyczne poradniki: jak zmontować film z wakacji z nagrań GoPro, drona DJI i telefonu. Pisze pilot linii lotniczych, który zbudował Montaroo.',
    idx_h='Zrób film z nagrań, które już masz. Taki, który obejrzysz.',
@@ -43,8 +43,8 @@ T = {
    by_role='Pilot liniowy, twórca Montaroo',
    bio='Zawodowo latam Boeingiem 737 i z każdego wyjazdu wracałem z setkami nagrań, a bez filmu. Montaroo to program, który napisałem, żeby to zmienić: montuje cały wyjazd na komputerze z Windows, offline. Wszystko, o czym piszę, sprawdzam na własnych nagraniach.',
    cta_k='Darmowa beta · Windows', cta_h='Setki nagrań, a filmu dalej nie ma?',
-   cta_p='Montaroo ogląda każde nagranie, wybiera najlepsze momenty i tnie je do muzyki, z rozdziałami na dni i mapą trasy. Offline, na twoim komputerze. Zapisz się do bety, a od razu dostaniesz jednostronicową checklistę filmowania wyjazdu (PDF).',
-   f_label='Twój e-mail', f_btn='Chcę testować', f_note='Checklista przyjdzie w mailu powitalnym, później zaproszenie do bety. Bez spamu, wypiszesz się w każdej chwili. <a href="/pl/prywatnosc/">Prywatność</a>',
+   cta_p='Montaroo ogląda każde nagranie, wybiera najlepsze momenty i tnie je do muzyki, z rozdziałami na dni i mapą trasy. Offline, na twoim komputerze. Podaj e-mail – pobieranie ruszy od razu, a w mailu powitalnym dostaniesz jednostronicową checklistę filmowania wyjazdu (PDF).',
+   f_label='Twój e-mail', f_btn='Pobierz za darmo', f_note='Beta na Windows 10/11 (zip, 670 MB). Checklista przyjdzie w mailu powitalnym. Bez spamu, wypiszesz się w każdej chwili. <a href="/pl/prywatnosc/">Prywatność</a>',
    ok='Sprawdź skrzynkę – wysłaliśmy maila powitalnego 🦘', err='Coś poszło nie tak. Spróbuj za chwilę.', bad='Ten adres e-mail wygląda na niepoprawny.',
    more='Więcej na blogu', all='Wszystkie wpisy', crumbs='Ścieżka', other='EN', other_l='English', lang_name='pl_PL',
    fmt=lambda d: f"{d.day} {['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'][d.month-1]} {d.year}"),
@@ -101,7 +101,8 @@ def cta_box(L, lang, fid, tag='aside'):
 
 
 def form_js(L):
-    return '''const MSG=%s;
+    return '''const MSG=%s,DL=%s;
+function pobierz(){const a=document.createElement('a');a.href=DL;a.download='';document.body.appendChild(a);a.click();a.remove()}
 document.querySelectorAll('form.wl').forEach(f=>{
  const m=f.querySelector('.wl-msg'),e=f.querySelector('input[type=email]'),b=f.querySelector('button');
  f.addEventListener('submit',async ev=>{ev.preventDefault();m.className='wl-msg';m.textContent='';
@@ -109,10 +110,12 @@ document.querySelectorAll('form.wl').forEach(f=>{
   if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(e.value.trim())){m.className='wl-msg err';m.textContent=MSG.bad;e.focus();return}
   b.disabled=true;
   try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});const j=await r.json().catch(()=>({}));
-   if(r.ok&&j.success!==false){f.classList.add('done');m.textContent=MSG.ok;if(window.mlead)mlead()}else throw 0}
+   if(r.ok&&j.success!==false){const tel=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.userAgentData||{}).mobile;
+    f.classList.add('done');m.innerHTML=tel?MSG.tel:MSG.dl;if(!tel)pobierz();if(window.mlead)mlead()}else throw 0}
   catch(_){m.className='wl-msg err';m.textContent=MSG.err;b.disabled=false}
  });
-});''' % json.dumps({'ok': L['ok'], 'err': L['err'], 'bad': L['bad']}, ensure_ascii=False)
+});''' % (json.dumps({'ok': L['ok'], 'err': L['err'], 'bad': L['bad'], 'dl': bh.DL_MSG['en' if L['base'] == '/blog/' else 'pl']['ok'].format(u=bh.DL_URL),
+                         'tel': bh.DL_MSG['en' if L['base'] == '/blog/' else 'pl']['tel'].format(u=bh.DL_URL)}, ensure_ascii=False), json.dumps(bh.DL_URL))
 
 
 CSS = '''
@@ -164,7 +167,7 @@ h1,h2,h3{font-family:Gabarito,Inter,sans-serif;font-weight:800;line-height:1.08;
 .wl button:hover{background:#ee7440}.wl button[disabled]{opacity:.6;cursor:wait}
 .wl-note{font-size:13px!important;line-height:1.45;color:#F4E9D6a6!important;margin:10px 0 0!important}.wl-note a{color:inherit}
 .wl-msg{margin:10px 0 0;font-weight:600}.wl-msg:empty{display:none}.wl-msg.err{color:#FFB48C}
-.wl.done .wl-row,.wl.done .wl-note{display:none}.wl.done .wl-msg{background:var(--zloto);color:var(--noc);padding:14px 16px;border-radius:14px 14px 14px 4px}
+.wl.done .wl-row,.wl.done .wl-note{display:none}.wl.done .wl-msg,.cta .wl.done .wl-msg{background:var(--zloto);color:var(--noc)!important;padding:14px 16px;border-radius:14px 14px 14px 4px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .autor{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:start;border-top:1px solid #10251F1f;padding-top:26px;margin-top:40px}
 .autor img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--noc)}

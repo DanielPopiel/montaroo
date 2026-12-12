@@ -71,6 +71,14 @@ PL_JS = [
 
 
 FORM_ID = {'en': '204933044841219500', 'pl': '204934741335475713'}  # MailerLite: Waitlist EN / Waitlist PL
+# 12.12.2026: e-mail = pobieranie. Po udanym zapisie rusza paczka bety (ten sam stały adres R2 co kod „testujemy”; nowa wersja = wgraj_r2.py pod tę nazwę).
+DL_URL = 'https://pub-5518ad395fe14d878b86f94b351fedf1.r2.dev/Montaroo-beta-k7q2x9r4.zip'
+DL_MSG = {
+ 'pl': dict(ok='<b>Pobieranie rusza</b> (zip, 670 MB). Rozpakuj i kliknij dwa razy <b>Montaroo</b>. Gdy Windows pokaże „System Windows ochronił ten komputer” → <b>Więcej informacji → Uruchom mimo to</b>. Nie ruszyło? <a href="{u}" download>Pobierz tutaj</a>.',
+            tel='<b>Jesteś na liście.</b> Montaroo działa na komputerze z Windows – otwórz montaroo.com na komputerze i wpisz ten sam e-mail, pobieranie ruszy od razu. <a href="{u}" download>Pobierz mimo to</a>'),
+ 'en': dict(ok='<b>Your download is starting</b> (zip, 670 MB). Unzip it and double-click <b>Montaroo</b>. If Windows says “Windows protected your PC” → <b>More info → Run anyway</b>. Didn’t start? <a href="{u}" download>Download here</a>.',
+            tel='<b>You’re on the list.</b> Montaroo runs on a Windows PC – open montaroo.com on your computer and enter the same email, the download starts right away. <a href="{u}" download>Download anyway</a>'),
+}
 
 def czytaj(p): return open(p, encoding='utf-8').read()
 def pisz(p, s):
@@ -137,6 +145,7 @@ EXTRA_CSS = '''
 .wl.done{margin-bottom:8px}
 .wl.done .wl-row,.wl.done .wl-note{display:none}
 .wl.done .wl-msg{background:var(--noc);color:var(--piasek);padding:14px 16px;border-radius:14px 14px 14px 4px;margin:0}
+.wl.done .wl-msg a{color:var(--piasek);text-decoration:underline;text-underline-offset:3px}
 .wl-note a,footer a{color:var(--cichy);text-underline-offset:3px}footer a:hover{color:var(--noc)}
 .stage .np{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){
@@ -161,6 +170,7 @@ def strona(lang):
     v = {f: hashp(os.path.join(AH, f)) for f in ('historia.css', jsname, 'haczyk.js', 'haczyk.css')}
     hb, hv = pre + 'assets/historia/', pre + 'assets/video/'
     ok, err, bad = (json.dumps(L[k], ensure_ascii=False) for k in ('f_ok', 'f_err', 'f_bad'))
+    dl_ok, dl_tel = (json.dumps(DL_MSG[lang][k].format(u=DL_URL), ensure_ascii=False) for k in ('ok', 'tel'))
     beta_msg = json.dumps({'en': 'Code accepted. Your download is starting.', 'pl': 'Kod przyjęty. Pobieranie rusza.'}[lang], ensure_ascii=False)
     beta_js = ''
     bp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'beta_dostep.json')
@@ -229,7 +239,8 @@ def strona(lang):
 <script src="{hb}{jsname}?v={v[jsname]}" defer></script>
 <script src="{hb}haczyk.js?v={v['haczyk.js']}" defer></script>
 <script>
-const MSG={{ok:{ok},err:{err},bad:{bad},beta:{beta_msg}}};
+const MSG={{ok:{ok},err:{err},bad:{bad},beta:{beta_msg},dl:{dl_ok},tel:{dl_tel}}},DL={json.dumps(DL_URL)};
+function pobierz(){{const a=document.createElement('a');a.href=DL;a.download='';document.body.appendChild(a);a.click();a.remove()}}
 {beta_js}(()=>{{
  const f=document.getElementById('wl'),m=document.getElementById('wl-m'),e=document.getElementById('wl-e'),b=f.querySelector('button');
  f.addEventListener('submit',async ev=>{{ev.preventDefault();m.className='wl-msg';m.textContent='';
@@ -238,7 +249,8 @@ const MSG={{ok:{ok},err:{err},bad:{bad},beta:{beta_msg}}};
   if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{{2,}}$/.test(e.value.trim())){{m.className='wl-msg err';m.textContent=MSG.bad;e.focus();return}}
   b.disabled=true;
   try{{const r=await fetch(f.action,{{method:'POST',body:new FormData(f),headers:{{Accept:'application/json'}}}});const j=await r.json().catch(()=>({{}}));
-   if(r.ok&&j.success!==false){{f.classList.add('done');m.textContent=MSG.ok;if(window.mlead)mlead()}}else throw 0}}
+   if(r.ok&&j.success!==false){{const tel=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.userAgentData||{{}}).mobile;
+    f.classList.add('done');m.innerHTML=tel?MSG.tel:MSG.dl;if(!tel)pobierz();if(window.mlead)mlead()}}else throw 0}}
   catch(_){{m.className='wl-msg err';m.textContent=MSG.err;b.disabled=false}}
  }});
 }})();

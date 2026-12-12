@@ -33,6 +33,7 @@
 .wl.done{margin-bottom:8px}
 .wl.done .wl-row,.wl.done .wl-note{display:none}
 .wl.done .wl-msg{background:var(--noc);color:var(--piasek);padding:14px 16px;border-radius:14px 14px 14px 4px;margin:0}
+.wl.done .wl-msg a{color:var(--piasek);text-decoration:underline;text-underline-offset:3px}
 .wl-note a,footer a{color:var(--cichy);text-underline-offset:3px}footer a:hover{color:var(--noc)}
 .stage .np{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){
@@ -48,16 +49,16 @@
 </a><a class="lang" href="../" hreflang="en">EN</a></header>
 <main>
  <div class="txt">
-  <p class="k">Nabór testerów · Windows</p>
+  <p class="k">Darmowa beta · Windows 10/11</p>
   <h1 id="h1">Setki nagrań z wyjazdu. <em>Ani jednego filmu?</em></h1>
   <p class="lm"><b>Montaroo zmontuje go za ciebie.</b> Wrzucasz folder z nagraniami, dostajesz gotowy film.</p>
   <p class="lead"><b>Montaroo zmontuje go za ciebie.</b> Wrzuć folder z nagraniami z GoPro, DJI i telefonu. Montaroo ogląda każde, wybiera najlepsze momenty i tnie je do muzyki, z rozdziałami, mapą trasy i napisami. Offline, na twoim komputerze z Windows.</p>
   <ul class="chips"><li>Bez konta</li><li>Działa offline</li><li>Beta za darmo</li></ul>
   <form class="wl" id="wl" action="https://assets.mailerlite.com/jsonp/2795574/forms/204934741335475713/subscribe" method="post" novalidate>
-   <div class="wl-row"><label class="hp" for="wl-e">Twój e-mail</label><input id="wl-e" type="email" name="fields[email]" placeholder="Twój e-mail" autocomplete="email" required><button type="submit">Zgłaszam się do testów</button></div>
+   <div class="wl-row"><label class="hp" for="wl-e">Twój e-mail</label><input id="wl-e" type="email" name="fields[email]" placeholder="Twój e-mail" autocomplete="email" required><button type="submit">Pobierz za darmo</button></div>
    <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
    <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
-   <p class="wl-note"><b>Pierwsi testerzy dostaną program przed premierą.</b> Od razu przyjdzie mail powitalny. Bez spamu, wypisujesz się jednym kliknięciem. <a href="/pl/prywatnosc/">Prywatność</a></p>
+   <p class="wl-note"><b>Beta na Windows 10/11 (plik zip, 670 MB).</b> Podaj e-mail – pobieranie ruszy od razu, a mail powitalny przyjdzie z poradami. Bez spamu, wypisujesz się jednym kliknięciem. <a href="/pl/prywatnosc/">Prywatność</a></p>
    <p class="wl-msg" id="wl-m" role="status" aria-live="polite"></p>
   </form>
  </div>
@@ -91,10 +92,10 @@
  <p class="k">Zanim się zapiszesz</p>
  <h2>Krótko o tym, co ważne</h2>
  <details open><summary>Ile to kosztuje?</summary><p>Beta jest darmowa. Po premierze Montaroo będzie płatne <b>jednorazowo, bez abonamentu</b>. Osoby z listy dostaną cenę na start, a testerzy, którzy wypełnią krótką ankietę, <b>50% zniżki</b> na pełną wersję.</p></details>
- <details><summary>Kiedy ruszy beta?</summary><p>Na początku 2027 roku. Osoby z listy dostaną zaproszenie jako pierwsze.</p></details>
- <details><summary>Jaki komputer jest potrzebny?</summary><p>Komputer z Windows. Dokładne wymagania podamy razem z zaproszeniem do bety.</p></details>
+ <details><summary>Jak zainstalować?</summary><p>Rozpakuj pobrany zip (prawy przycisk → „Wyodrębnij wszystkie”) i kliknij dwa razy <b>Montaroo</b>. Nic nie trzeba instalować. Program nie ma jeszcze podpisu cyfrowego, więc Windows może pokazać „System Windows ochronił ten komputer” – kliknij <b>Więcej informacji → Uruchom mimo to</b>.</p></details>
+ <details><summary>Jaki komputer jest potrzebny?</summary><p>Windows 10 lub 11 (64-bit), przeglądarka Chrome albo Edge i kilka GB wolnego miejsca na projekty. Karta graficzna przyspiesza zapis filmu, ale nie jest wymagana. W becie do 31.01.2027 wszystko jest odblokowane, także 4K.</p></details>
  <details><summary>Czy moje nagrania gdzieś wysyłacie?</summary><p>Nie. Montaroo działa offline – nagrania nie opuszczają twojego komputera.</p></details>
- <a class="cta2" href="#wl-e">Zgłaszam się do testów</a>
+ <a class="cta2" href="#wl-e">Pobierz za darmo</a>
 </section>
 <dialog id="fd"><button type="button" id="fdx" aria-label="Zamknij">×</button><video controls playsinline preload="none" poster="../assets/video/film-20s-16x9-v2.jpg" src="../assets/video/film-20s-16x9-v2.mp4"></video></dialog>
 <style>
@@ -155,7 +156,8 @@ document.getElementById('fdx').onclick=()=>{d.querySelector('video').pause();d.c
 <script>window.HB="../assets/historia/";window.HV="../assets/video/";</script>
 <script src="../assets/historia/historia.pl.v2.js?v=5a96bd78" defer></script>
 <script>
-const MSG={ok:"Jesteś na liście. Mail powitalny już leci (zajrzyj też do Ofert albo Spamu).",err:"Nie udało się zapisać. Sprawdź adres albo napisz na hello@montaroo.com.",bad:"Wpisz poprawny adres e-mail.",beta:"Kod przyjęty. Pobieranie rusza."};
+const MSG={ok:"Jesteś na liście. Mail powitalny już leci (zajrzyj też do Ofert albo Spamu).",err:"Nie udało się zapisać. Sprawdź adres albo napisz na hello@montaroo.com.",bad:"Wpisz poprawny adres e-mail.",beta:"Kod przyjęty. Pobieranie rusza.",dl:"<b>Pobieranie rusza</b> (zip, 670 MB). Rozpakuj i kliknij dwa razy <b>Montaroo</b>. Gdy Windows pokaże „System Windows ochronił ten komputer” → <b>Więcej informacji → Uruchom mimo to</b>. Nie ruszyło? <a href=\"https://pub-5518ad395fe14d878b86f94b351fedf1.r2.dev/Montaroo-beta-k7q2x9r4.zip\" download>Pobierz tutaj</a>.",tel:"<b>Jesteś na liście.</b> Montaroo działa na komputerze z Windows – otwórz montaroo.com na komputerze i wpisz ten sam e-mail, pobieranie ruszy od razu. <a href=\"https://pub-5518ad395fe14d878b86f94b351fedf1.r2.dev/Montaroo-beta-k7q2x9r4.zip\" download>Pobierz mimo to</a>"},DL="https://pub-5518ad395fe14d878b86f94b351fedf1.r2.dev/Montaroo-beta-k7q2x9r4.zip";
+function pobierz(){const a=document.createElement('a');a.href=DL;a.download='';document.body.appendChild(a);a.click();a.remove()}
 window.BETA={"s": "odvV2PmLMZbkslnm/4t6BA==", "i": "QaeEADCCfa4cY6Za", "c": "hi36lUplpg0PpCGyqxpuIQi/QtqTAGRPFiYzLaBTzp44Fp9KoButZ3DXJAusCH4hdHaHdbM7QdtuXYtu2SJGt2W1OCRDLaBQK7NHq4SHMK4tlxQ8BnYtXRdHMYW6lg==", "n": 150000};
 async function betaOtworz(k){try{const B=window.BETA,u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),km=await crypto.subtle.importKey('raw',new TextEncoder().encode(k.toLowerCase().replace(/\s+/g,'')),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(B.s),iterations:B.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']),url=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(B.i)},key,u(B.c))),a=document.createElement('a');a.href=url;a.download='';document.body.appendChild(a);a.click();a.remove();return true}catch(_){return false}}
 (()=>{
@@ -166,7 +168,8 @@ async function betaOtworz(k){try{const B=window.BETA,u=s=>Uint8Array.from(atob(s
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.value.trim())){m.className='wl-msg err';m.textContent=MSG.bad;e.focus();return}
   b.disabled=true;
   try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});const j=await r.json().catch(()=>({}));
-   if(r.ok&&j.success!==false){f.classList.add('done');m.textContent=MSG.ok;if(window.mlead)mlead()}else throw 0}
+   if(r.ok&&j.success!==false){const tel=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.userAgentData||{}).mobile;
+    f.classList.add('done');m.innerHTML=tel?MSG.tel:MSG.dl;if(!tel)pobierz();if(window.mlead)mlead()}else throw 0}
   catch(_){m.className='wl-msg err';m.textContent=MSG.err;b.disabled=false}
  });
 })();
