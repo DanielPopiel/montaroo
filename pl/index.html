@@ -50,6 +50,7 @@
  <div class="txt">
   <p class="k">Nabór testerów · Windows</p>
   <h1 id="h1">Setki nagrań z wyjazdu. <em>Ani jednego filmu?</em></h1>
+  <p class="lm"><b>Montaroo zmontuje go za ciebie.</b> Wrzucasz folder z nagraniami, dostajesz gotowy film.</p>
   <p class="lead"><b>Montaroo zmontuje go za ciebie.</b> Wrzuć folder z nagraniami z GoPro, DJI i telefonu. Montaroo ogląda każde, wybiera najlepsze momenty i tnie je do muzyki, z rozdziałami, mapą trasy i napisami. Offline, na twoim komputerze z Windows.</p>
   <ul class="chips"><li>Bez konta</li><li>Działa offline</li><li>Beta za darmo</li></ul>
   <form class="wl" id="wl" action="https://assets.mailerlite.com/jsonp/2795574/forms/204934741335475713/subscribe" method="post" novalidate>
@@ -127,6 +128,8 @@
 .cta2{display:block;text-align:center;margin-top:22px;background:var(--ochra);color:#FFFBF4;font:700 17px Inter,sans-serif;padding:16px;border-radius:14px;text-decoration:none}
 #fd{border:0;padding:0;background:#000;border-radius:14px;max-width:min(92vw,1000px)}#fd::backdrop{background:#000c}#fd video{display:block;width:100%;max-height:85vh}
 #fdx{position:absolute;right:8px;top:6px;z-index:2;background:#000a;color:#fff;border:0;font-size:26px;width:40px;height:40px;border-radius:50%}
+.lm{display:none}@media(max-width:900px){.lm{display:block;order:3;margin:-6px 0 14px;font:400 17px/1.45 Inter,sans-serif;color:var(--cichy)}.lm b{color:var(--noc)}.wl{order:4;margin-bottom:20px}.scena{order:5}.lead{order:6}.chips{order:7}}
+@media(max-width:600px){body:has(.cb.on){padding-top:84px}}
 @media(max-width:900px){.kto{grid-template-columns:1fr;gap:20px}.nx{padding-top:30px;padding-bottom:30px}}
 @media(max-width:700px){.cr.gl{display:none}.cr{grid-template-columns:1fr;padding:12px 0 6px}.cr>span{padding:3px 16px;font-size:14px}
  .cr .cl{font-size:15px;padding-bottom:6px}.cr>span[data-m]::before{content:attr(data-m);display:block;font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:1px}
@@ -147,7 +150,7 @@ const d=document.getElementById('fd');document.getElementById('pf').onclick=()=>
 document.getElementById('fdx').onclick=()=>{d.querySelector('video').pause();d.close()};})();
 </script>
 
-<footer><b>Od nagrań do filmu jednym skokiem.</b><span>© 2026 Montaroo · <a href="/pl/prywatnosc/">Prywatność</a> · <a href="/pl/licencja/">Licencja</a> · <a href="#" id="cs">Ustawienia cookies</a></span></footer><div class="cb" id="cb" role="dialog" aria-label="Cookies"><p><span class="cl">Chcemy użyć reklamowego pliku cookie Meta, żeby mierzyć skuteczność reklam. Opcjonalnie.</span><span class="cs">Opcjonalny cookie Meta do pomiaru reklam.</span> <a href="/pl/prywatnosc/">Prywatność</a></p><button class="n" id="cn">Odrzucam</button><button class="y" id="cy">Zgadzam się</button></div>
+<footer><b>Od nagrań do filmu jednym skokiem.</b><span>© 2026 Montaroo · <a href="/pl/blog/">Blog</a> · <a href="/pl/prywatnosc/">Prywatność</a> · <a href="/pl/licencja/">Licencja</a> · <a href="#" id="cs">Ustawienia cookies</a></span></footer><div class="cb" id="cb" role="dialog" aria-label="Cookies"><p><span class="cl">Chcemy użyć reklamowego pliku cookie Meta, żeby mierzyć skuteczność reklam. Opcjonalnie.</span><span class="cs">Opcjonalny cookie Meta do pomiaru reklam.</span> <a href="/pl/prywatnosc/">Prywatność</a></p><button class="n" id="cn">Odrzucam</button><button class="y" id="cy">Zgadzam się</button></div>
 <audio id="aud" src="../assets/historia/historia-muzyka.mp3" preload="auto"></audio>
 <script>window.HB="../assets/historia/";window.HV="../assets/video/";</script>
 <script src="../assets/historia/historia.pl.v2.js?v=5a96bd78" defer></script>
