@@ -4,6 +4,8 @@ seo_title: GoPro Quik for Windows (2026): it was cancelled, here’s what to use
 desc: GoPro cancelled the Windows version of Quik and retired the Mac app. What that means for your footage, and which PC editors actually fill the gap for a full trip.
 kicker: GoPro · Windows
 date: 2026-12-01
+foto: kokpit-helikoptera
+foto_alt: Helicopter cockpit over the Grand Canyon, filmed on our US trip
 pair: gopro-quik-na-komputer
 ---
 

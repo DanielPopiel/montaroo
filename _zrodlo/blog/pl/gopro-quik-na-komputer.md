@@ -4,6 +4,8 @@ seo_title: GoPro Quik na komputer z Windows (2026) – czy jest i czym go zastą
 desc: GoPro anulowało wersję Quik na Windows i wycofało aplikację na Maca. Co to znaczy dla twoich nagrań i które programy na PC naprawdę zastąpią Quik przy całym wyjeździe.
 kicker: GoPro · Windows
 date: 2026-12-01
+foto: kokpit-helikoptera
+foto_alt: Kokpit helikoptera nad Wielkim Kanionem, nagranie z naszego wyjazdu do USA
 pair: gopro-quik-for-windows
 ---
 

@@ -4,6 +4,8 @@ seo_title: DJI LightCut – koniec aktualizacji (2026). Czym zastąpić na PC i 
 desc: We wrześniu 2026 DJI zakończyło aktualizacje i rozwój LightCut. Co to oznacza, co DJI poleca zamiast niego i jak zmontować cały wyjazd z drona na komputerze z Windows.
 kicker: DJI · Nagrania z drona
 date: 2026-12-01
+foto: dron-nad-droga
+foto_alt: Ujęcie z drona: nasza rodzina na drodze do Monument Valley
 pair: dji-lightcut-alternative
 ---
 

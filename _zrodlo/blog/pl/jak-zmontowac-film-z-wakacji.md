@@ -4,6 +4,8 @@ seo_title: Jak zmontować film z wakacji? Poradnik krok po kroku (2026)
 desc: Praktyczny sposób na montaż całego wyjazdu: zbierz nagrania, odsiej, ułóż dni, tnij do muzyki, zacznij od ujęcia z drona. Z liczbami z naszego wyjazdu do USA – 1 434 nagrania.
 kicker: Poradnik · Film z wakacji
 date: 2026-12-01
+foto: polaroidy
+foto_alt: Kadry z naszego filmu z USA ułożone jak zdjęcia
 pair: how-to-edit-a-travel-video
 ---
 

@@ -4,6 +4,8 @@ seo_title: Combine videos from multiple phones into one film (2026 guide)
 desc: Four phones, a drone and an action camera, one trip. How to collect everyone's clips in full quality, fix the clock problem and turn it all into one film.
 kicker: Guide · Travel video
 date: 2026-12-15
+foto: rodzina-na-drodze
+foto_alt: Our family on the road in Monument Valley, filmed from the drone
 pair: jeden-film-z-telefonow-calej-rodziny
 ---
 

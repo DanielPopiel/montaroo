@@ -174,6 +174,7 @@ h1,h2,h3{font-family:Gabarito,Inter,sans-serif;font-weight:800;line-height:1.08;
 .autor b{font:800 20px Gabarito,sans-serif}.autor small{display:block;color:var(--euk);font:600 13px Inter,sans-serif;margin:2px 0 8px}.autor p{margin:0;font-size:16px;color:var(--cichy)}
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:10px 0 50px}
 .karta{display:flex;flex-direction:column;background:var(--karta);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--noc);box-shadow:0 1px 0 #10251F12;transition:transform .2s}
+.foto{margin:6px 0 34px;max-width:1100px}.foto img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;display:block}.foto figcaption{font:500 14px Inter,sans-serif;color:var(--cichy);margin-top:10px}
 .karta:hover{transform:translateY(-3px)}.karta img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}
 .karta div{padding:18px 20px 22px}.karta h2,.karta h3{font-size:23px;margin:0 0 8px}.karta p{margin:0;color:var(--cichy);font-size:16px;line-height:1.55}
 .karta .k{margin-bottom:8px}
@@ -227,15 +228,33 @@ def szkielet(L, lang, *, title, desc, canon, alt_pairs, og_img, ld, body, otype=
 '''
 
 
-def og_obraz(tytul, kicker, out):
+def foto_tlo(foto, W, H, ciemne=0.78):
+    from PIL import Image
+    src = Image.open(os.path.join(ROOT, 'assets', 'blog', 'foto', foto + '.jpg')).convert('RGB')
+    k = max(W / src.width, H / src.height); src = src.resize((round(src.width * k), round(src.height * k)), Image.LANCZOS)
+    x, y = (src.width - W) // 2, (src.height - H) // 2; src = src.crop((x, y, x + W, y + H))
+    maska = Image.linear_gradient('L').rotate(90).resize((W, H))  # ciemniej z lewej, pod tytułem
+    ciemny = Image.new('RGB', (W, H), '#10251F')
+    return Image.composite(ciemny, src, maska.point(lambda v: int(255 * (0.35 + ciemne * 0.55 * v / 255))))
+
+
+def karta_obraz(foto, kicker, out):
+    from PIL import ImageDraw, ImageFont
+    W, H = 800, 420
+    im = foto_tlo(foto, W, H, 0.0); d = ImageDraw.Draw(im)
+    f = ImageFont.truetype(os.path.join(ROOT, 'kampania', 'zrodlo', 'inter600.ttf'), 20)
+    im.save(out, 'JPEG', quality=84, optimize=True)
+
+
+def og_obraz(tytul, kicker, out, foto=None):
     from PIL import Image, ImageDraw, ImageFont
     W, H = 1200, 630
-    im = Image.new('RGB', (W, H), '#10251F'); d = ImageDraw.Draw(im)
+    im = foto_tlo(foto, W, H) if foto else Image.new('RGB', (W, H), '#10251F'); d = ImageDraw.Draw(im)
     fz = os.path.join(ROOT, 'kampania', 'zrodlo')
     gab = lambda s: ImageFont.truetype(os.path.join(fz, 'gab800.ttf'), s)
     inter = ImageFont.truetype(os.path.join(fz, 'inter600.ttf'), 26)
     # ścieżka skoku (przerywana) w tle
-    for i in range(26):
+    for i in range(26 if not foto else 0):
         x = 640 + i * 22; y = 520 - 160 * math.sin(i / 25 * math.pi)
         d.ellipse((x, y, x + 7, y + 7), fill='#F2B54455')
     znak = Image.open(os.path.join(ROOT, 'brand', 'logo', 'png', 'montaroo-znak-kolor-ciemne-512.png')).convert('RGBA').resize((120, 120))
@@ -298,7 +317,9 @@ def buduj():
         os.makedirs(base_dir, exist_ok=True)
         for w in wpisy:
             ogp = os.path.join(ROOT, 'assets', 'blog', f"og-{lang}-{w['slug']}.jpg")
-            og_obraz(w['title'], w.get('kicker', L['blog_t']), ogp)
+            og_obraz(w['title'], w.get('kicker', L['blog_t']), ogp, w.get('foto'))
+            if w.get('foto'):
+                karta_obraz(w['foto'], w.get('kicker', L['blog_t']), os.path.join(ROOT, 'assets', 'blog', f"karta-{lang}-{w['slug']}.jpg"))
             w['og'] = f"{SITE}/assets/blog/og-{lang}-{w['slug']}.jpg"
         for w in wpisy:
             body, toc, faq, mins = renderuj_md(w['body'], L, lang, w['slug'])
@@ -331,6 +352,7 @@ def buduj():
   <p class="lead">{w['desc']}</p>
   <div class="meta"><img src="/brand/logo/png/montaroo-znak-kolor-ciemne-64.png" alt="" width="36" height="36"><span>{L['by']}</span><span>{daty}</span><span>{mins} {L['read']}</span></div>
  </div>
+ {f'<figure class="foto"><img src="/assets/blog/foto/{w["foto"]}.jpg" alt="{esc(w.get("foto_alt", ""))}" width="1280" height="720" fetchpriority="high"><figcaption>{esc(w.get("foto_alt", ""))}</figcaption></figure>' if w.get('foto') else ''}
  <div class="lay">
   <article class="prose">
 {body}
@@ -382,7 +404,7 @@ def buduj():
 
 
 def karta(w, L, h):
-    return f'''<a class="karta" href="{L['base']}{w['slug']}/"><img src="/assets/blog/og-{w['lang']}-{w['slug']}.jpg" alt="" loading="lazy" width="1200" height="630"><div><p class="k">{esc(w.get('kicker', L['blog_t']))}</p><{h}>{w['title']}</{h}><p>{w['desc']}</p></div></a>'''
+    return f'''<a class="karta" href="{L['base']}{w['slug']}/"><img src="/assets/blog/{'karta' if w.get('foto') else 'og'}-{w['lang']}-{w['slug']}.jpg" alt="" loading="lazy" width="{800 if w.get('foto') else 1200}" height="{420 if w.get('foto') else 630}"><div><p class="k">{esc(w.get('kicker', L['blog_t']))}</p><{h}>{w['title']}</{h}><p>{w['desc']}</p></div></a>'''
 
 
 if __name__ == '__main__':

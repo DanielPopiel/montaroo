@@ -4,6 +4,8 @@ seo_title: How long should a travel video be? (Film, YouTube, Reels – 2026)
 desc: The right length for a travel video depends on who watches it. Practical lengths for a family trip film, YouTube and Reels/Shorts, plus how 1,434 clips became a 12-minute film.
 kicker: Guide · Travel video
 date: 2026-12-08
+foto: monument-valley
+foto_alt: Monument Valley, one of the 1,434 clips from our trip
 pair: ile-powinien-trwac-film-z-wakacji
 ---
 

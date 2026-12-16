@@ -4,6 +4,8 @@ seo_title: DJI LightCut alternative (2026): updates ended, what to use on PC and
 desc: DJI ended updates and feature maintenance for LightCut in September 2026. What that means, what DJI recommends instead, and how to edit a whole trip of drone footage on a Windows PC.
 kicker: DJI · Drone footage
 date: 2026-12-01
+foto: dron-nad-droga
+foto_alt: Drone shot of our family on the road to Monument Valley
 pair: dji-lightcut-czym-zastapic
 ---
 

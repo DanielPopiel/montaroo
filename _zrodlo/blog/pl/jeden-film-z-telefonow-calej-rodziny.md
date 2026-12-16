@@ -4,6 +4,8 @@ seo_title: Jak połączyć filmy z kilku telefonów w jeden film (poradnik 2026)
 desc: Cztery telefony, dron i kamerka, jeden wyjazd. Jak zebrać nagrania wszystkich w pełnej jakości, naprawić problem z zegarem i zrobić z tego jeden film.
 kicker: Poradnik · Film z wakacji
 date: 2026-12-15
+foto: rodzina-na-drodze
+foto_alt: Nasza rodzina na drodze w Monument Valley, ujęcie z drona
 pair: combine-videos-from-multiple-phones
 ---
 

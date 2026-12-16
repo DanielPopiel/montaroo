@@ -4,6 +4,8 @@ seo_title: Ile powinien trwać film z wakacji? (Film, YouTube, Reels – 2026)
 desc: Długość filmu z wakacji zależy od tego, kto go obejrzy. Sprawdzone długości filmu dla rodziny, na YouTube i na Reels/Shorts oraz jak z 1 434 nagrań powstał film na 12 minut.
 kicker: Poradnik · Film z wakacji
 date: 2026-12-08
+foto: monument-valley
+foto_alt: Monument Valley, jedno z 1 434 nagrań z naszego wyjazdu
 pair: how-long-should-a-travel-video-be
 ---
 

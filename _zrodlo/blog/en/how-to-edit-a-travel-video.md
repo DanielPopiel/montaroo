@@ -4,6 +4,8 @@ seo_title: How to edit a travel video from hundreds of clips (step by step, 2026
 desc: A practical workflow for editing a whole trip: collect, cull, structure by day, cut to music, open on a drone shot. With the numbers from our 1,434-clip US road trip.
 kicker: Guide · Travel video
 date: 2026-12-01
+foto: polaroidy
+foto_alt: Stills from our US trip film laid out as photos
 pair: jak-zmontowac-film-z-wakacji
 ---
 
