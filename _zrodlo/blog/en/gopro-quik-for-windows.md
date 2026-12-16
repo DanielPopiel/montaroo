@@ -43,6 +43,8 @@ If you enjoy editing, start with DaVinci Resolve. It costs nothing and it will n
 
 [[cta]]
 
+[[foto zion|Zion National Park, a clip from our trip]]
+
 ## Option 2: an automatic editor (the app does the cutting)
 
 This is the part of Quik people actually miss. A few Windows programs have an “auto edit” or “auto compose” button. They work well for a short highlight from a handful of clips. They struggle with what most of us really have after a holiday: hundreds of clips from a GoPro, a drone and two or three phones, shot over many days.

@@ -175,6 +175,7 @@ h1,h2,h3{font-family:Gabarito,Inter,sans-serif;font-weight:800;line-height:1.08;
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:10px 0 50px}
 .karta{display:flex;flex-direction:column;background:var(--karta);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--noc);box-shadow:0 1px 0 #10251F12;transition:transform .2s}
 .foto{margin:6px 0 34px;max-width:1100px}.foto img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;display:block}.foto figcaption{font:500 14px Inter,sans-serif;color:var(--cichy);margin-top:10px}
+.prose .foto{margin:30px 0}.graf{margin:30px 0}.graf svg{width:100%;height:auto;display:block}
 .karta:hover{transform:translateY(-3px)}.karta img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}
 .karta div{padding:18px 20px 22px}.karta h2,.karta h3{font-size:23px;margin:0 0 8px}.karta p{margin:0;color:var(--cichy);font-size:16px;line-height:1.55}
 .karta .k{margin-bottom:8px}
@@ -277,8 +278,57 @@ def og_obraz(tytul, kicker, out, foto=None):
     im.save(out, 'JPEG', quality=86, optimize=True)
 
 
+GRAF = {
+ 'lejek': {
+  'en': ('From 1,434 clips to a 12-minute film', [('1,434', 'clips from a drone and several phones'), ('≈ 8 h', 'of raw footage'), ('≈ 12 min', 'in the finished film')], '≈ 2.5% of what we filmed made it into the film'),
+  'pl': ('Od 1 434 nagrań do 12-minutowego filmu', [('1 434', 'nagrania z drona i kilku telefonów'), ('ok. 8 h', 'surowego materiału'), ('ok. 12 min', 'w gotowym filmie')], 'Do filmu trafiło ok. 2,5% tego, co nagraliśmy')},
+ 'urzadzenia': {
+  'en': ('Five devices, one timeline', ['Phone 1', 'Phone 2', 'Phone 3', 'Drone', 'Action cam'], 'One folder', 'Sorted by recording time', ['Day 1', 'Day 2', 'Day 3']),
+  'pl': ('Pięć urządzeń, jedna oś czasu', ['Telefon 1', 'Telefon 2', 'Telefon 3', 'Dron', 'Kamerka'], 'Jeden folder', 'Ułożone według czasu nagrania', ['Dzień 1', 'Dzień 2', 'Dzień 3'])},
+}
+KOL = ['#E2642A', '#F2B544', '#8FC3AE', '#5B8DEF', '#C77DBA']
+
+
+def grafika(nazwa, lang):
+    g = GRAF[nazwa][lang]
+    if nazwa == 'lejek':
+        tyt, kroki, stopka = g; w = [360, 225, 12]; svg = ''
+        for i, ((liczba, opis), sz) in enumerate(zip(kroki, w)):
+            y = 78 + i * 96
+            svg += f'<text x="40" y="{y+34}" font-size="36" font-weight="800" fill="{KOL[i]}">{esc(liczba)}</text>'
+            svg += f'<text x="40" y="{y+64}" font-size="19" fill="#F4E9D6">{esc(opis)}</text>'
+            svg += f'<rect x="390" y="{y+8}" width="{sz}" height="44" rx="10" fill="{KOL[i]}"/>'
+        h = 78 + 3 * 96 + 36
+        svg = f'<text x="40" y="44" font-size="24" font-weight="700" fill="#F4E9D6">{esc(tyt)}</text>' + svg + f'<text x="40" y="{h-24}" font-size="19" fill="#8FC3AE">{esc(stopka)}</text>'
+    else:
+        tyt, urz, folder, podpis, dni = g; svg = f'<text x="40" y="44" font-size="22" font-weight="700" fill="#F4E9D6">{esc(tyt)}</text>'
+        for i, n in enumerate(urz):
+            y = 78 + i * 56
+            svg += f'<rect x="40" y="{y}" width="150" height="42" rx="12" fill="{KOL[i]}"/><text x="115" y="{y+27}" text-anchor="middle" font-size="17" font-weight="700" fill="#10251F">{esc(n)}</text>'
+            svg += f'<path d="M190 {y+21} C 250 {y+21}, 250 205, 300 205" stroke="{KOL[i]}" stroke-width="3" fill="none" opacity=".8"/>'
+        svg += f'<rect x="300" y="170" width="150" height="70" rx="14" fill="#F4E9D6"/><text x="375" y="211" text-anchor="middle" font-size="18" font-weight="800" fill="#10251F">{esc(folder)}</text>'
+        svg += '<path d="M450 205 H500" stroke="#F4E9D6" stroke-width="3" marker-end="url(#gr)"/>'
+        import random; r = random.Random(7)
+        for d_, dz in enumerate(dni):
+            x = 520 + d_ * 80
+            svg += f'<text x="{x}" y="120" font-size="15" fill="#8FC3AE">{esc(dz)}</text>'
+            for k in range(4):
+                svg += f'<rect x="{x}" y="{140 + k*34}" width="70" height="26" rx="6" fill="{KOL[r.randrange(5)]}"/>'
+        svg += f'<text x="520" y="300" font-size="16" fill="#8FC3AE">{esc(podpis)}</text>'
+        h = 370
+    return (f'<figure class="graf"><svg viewBox="0 0 780 {h}" role="img" aria-label="{esc(g[0])}" font-family="Inter,sans-serif">'
+            f'<defs><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F4E9D6"/></marker></defs>'
+            f'<rect width="780" height="{h}" rx="22" fill="#10251F"/>{svg}</svg></figure>')
+
+
+def wstawki(src, lang):
+    src = re.sub(r'^\[\[foto ([\w-]+)\|(.+?)\]\]$', lambda m: f'<figure class="foto"><img src="/assets/blog/foto/{m.group(1)}.jpg" alt="{esc(m.group(2))}" width="1280" height="720" loading="lazy"><figcaption>{esc(m.group(2))}</figcaption></figure>', src, flags=re.M)
+    return re.sub(r'^\[\[grafika (\w+)\]\]$', lambda m: grafika(m.group(1), lang), src, flags=re.M)
+
+
 def renderuj_md(src, L, lang, slug):
     md = markdown.Markdown(extensions=['tables', 'sane_lists', 'attr_list'])
+    src = wstawki(src, lang)
     parts = src.split('[[cta]]')
     htmls = [md.reset().convert(p) for p in parts]
     out = ''

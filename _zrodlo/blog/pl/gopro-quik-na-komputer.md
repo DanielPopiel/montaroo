@@ -43,6 +43,8 @@ Jeśli lubisz montować, zacznij od DaVinci Resolve. Nic nie kosztuje i nigdy ci
 
 [[cta]]
 
+[[foto zion|Park Narodowy Zion, nagranie z naszego wyjazdu]]
+
 ## Opcja 2: montaż automatyczny (tnie program)
 
 Właśnie tego w Quiku ludziom brakuje. Kilka programów na Windows ma przycisk „auto edit” albo „automatyczne komponowanie”. Dobrze radzą sobie z krótkim skrótem z kilku nagrań. Gorzej z tym, co większość z nas ma po urlopie: setki nagrań z GoPro, drona i dwóch–trzech telefonów, z wielu dni.

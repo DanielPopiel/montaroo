@@ -35,6 +35,8 @@ The simplest rule for a family: **one shared folder, everyone uploads the origin
 
 A tip that saves arguments: give each person a subfolder with their name. It makes it obvious who still has to upload, and later you know whose phone a clip came from.
 
+[[grafika urzadzenia]]
+
 ## Step 2: Fix the clocks before anything else
 
 Phones set their clock automatically from the network, including the time zone. Drones and action cameras often don’t. A GoPro that was never synced, or a camera still on home time after a long flight, will put the morning hike after dinner.
@@ -60,6 +62,8 @@ A quick pass that works:
 - **Keep one or two angles per moment.** A wide shot from one phone plus a close-up from another is the classic pair.
 
 Don’t try to watch everything in full. Look at the first seconds of each clip and decide. This step usually removes more than half the footage.
+
+[[foto pusta-droga|Day on the road in Arizona: a few seconds is enough in the film]]
 
 ## Step 4: Edit one film, not five
 

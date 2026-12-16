@@ -40,6 +40,8 @@ So you are not choosing clips. You are choosing the best few seconds inside clip
 - From long clips (walks, drives, drone flights) mark only the moment something happens: a reveal, a laugh, a turn of the road.
 - Keep **people**. Landscapes look great, but in five years you will rewatch the film for the faces.
 
+[[grafika lejek]]
+
 ## 4. Build the structure: days, then moments
 
 A trip film works best in the order it happened. Chronological order is the story. A good skeleton:
@@ -59,6 +61,8 @@ Music is what turns a sequence of clips into a film. Pick it before you cut, not
 - **Cut on the beat**, more often in the energetic parts and less often in the calm ones. Long drone shots belong in the quiet sections.
 - Let the music **end on a phrase**, not halfway through a note.
 - For anything you’ll post on YouTube, use music you are allowed to use (royalty-free, CC0 or licensed), or the video may get claimed.
+
+[[foto kanion-z-gory|Marble Canyon from above: the kind of shot worth opening a chapter with]]
 
 ## 6. Keep it shorter than you think
 

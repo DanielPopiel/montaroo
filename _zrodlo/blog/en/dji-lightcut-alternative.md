@@ -34,6 +34,8 @@ Editing that on a phone is not realistic. Editing it in a timeline editor is rea
 
 [[cta]]
 
+[[foto grand-canyon|Grand Canyon from the helicopter, one of our 1,434 clips]]
+
 ## Options on a Windows PC
 
 ### If you want to edit yourself

@@ -34,6 +34,8 @@ Montaż tego na telefonie jest nierealny. W programie z osią czasu jest realny,
 
 [[cta]]
 
+[[foto grand-canyon|Wielki Kanion z helikoptera, jedno z naszych 1 434 nagrań]]
+
 ## Co na komputerze z Windows
 
 ### Jeśli chcesz montować sam

@@ -44,6 +44,8 @@ Jako pilot liniowy jestem przyzwyczajony do checklist i limitów. Potraktowanie 
 
 [[cta]]
 
+[[grafika lejek]]
+
 ## Limity platform, które warto znać
 
 Długość zależy też od tego, gdzie film trafi. Kilka limitów, które niedawno się zmieniły:
@@ -62,6 +64,8 @@ Wyższy limit nie znaczy, że trzeba go wykorzystać. Zwarty, 30–60-sekundowy 
 4. **Obcinaj początek każdego ujęcia.** Większość nagrań zaczyna się kilka sekund przed tym, zanim cokolwiek się dzieje. Samo to wyraźnie skraca film.
 5. **Obejrzyj całość raz, bez zatrzymywania.** Tam, gdzie ręka sięga po telefon – tnij.
 6. **Zrób dwie wersje.** Długi film do rodzinnego archiwum i krótki skrót na social media. Jeden film do obu celów kończy się 25-minutowym materiałem, którego nikt nie dogląda.
+
+[[foto grand-canyon|Wielki Kanion z helikoptera, jedno z naszych 1 434 nagrań]]
 
 ## Kiedy dłuższy film ma sens
 

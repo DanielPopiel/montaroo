@@ -35,6 +35,8 @@ Najprostsza zasada dla rodziny: **jeden wspólny folder, każdy wrzuca oryginaln
 
 Rada, która oszczędza kłótni: każda osoba dostaje podfolder ze swoim imieniem. Od razu widać, kto jeszcze nie wrzucił, a później wiadomo, z czyjego telefonu jest nagranie.
 
+[[grafika urzadzenia]]
+
 ## Krok 2: Najpierw napraw zegary
 
 Telefony ustawiają godzinę automatycznie z sieci, razem ze strefą czasową. Drony i kamerki sportowe często nie. GoPro, którego nikt nie zsynchronizował, albo kamera ustawiona na czas polski po długim locie wstawi poranną wędrówkę po kolacji.
@@ -60,6 +62,8 @@ Szybki przegląd, który działa:
 - **Zostaw jedno–dwa ujęcia na moment.** Szeroki plan z jednego telefonu i zbliżenie z drugiego to klasyczna para.
 
 Nie oglądaj wszystkiego w całości. Patrz na pierwsze sekundy każdego nagrania i decyduj. Ten krok zwykle usuwa ponad połowę materiału.
+
+[[foto pusta-droga|Dzień w trasie po Arizonie: w filmie wystarczy kilka sekund]]
 
 ## Krok 4: Montuj jeden film, nie pięć
 

@@ -44,6 +44,8 @@ As an airline pilot I am used to working with checklists and limits, and treatin
 
 [[cta]]
 
+[[grafika lejek]]
+
 ## Platform limits worth knowing
 
 The length you choose also depends on where the video ends up. A few limits that changed recently:
@@ -62,6 +64,8 @@ A longer limit doesn’t mean you should use it. For travel highlights, a tight 
 4. **Cut the beginning of every shot.** Most clips start a few seconds before anything happens. Trimming those seconds alone shortens a film noticeably.
 5. **Watch it once without stopping.** Where you’re tempted to look at your phone, cut.
 6. **Make two versions.** The long trip film for the family archive and a short highlight for social media. Trying to make one video do both jobs is how you end up with a 25-minute film nobody finishes.
+
+[[foto grand-canyon|Grand Canyon from the helicopter, one of our 1,434 clips]]
 
 ## When a longer film is fine
 

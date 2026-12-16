@@ -40,6 +40,8 @@ Czyli nie wybierasz nagrań, tylko najlepsze kilka sekund w środku nagrań. Kil
 - Z długich nagrań (spacery, jazda, przeloty dronem) zostaw tylko moment, w którym coś się dzieje: odsłonięcie widoku, śmiech, zakręt drogi.
 - Zostaw **ludzi**. Krajobrazy wyglądają świetnie, ale za pięć lat będziesz oglądać ten film dla twarzy.
 
+[[grafika lejek]]
+
 ## 4. Zbuduj szkielet: dni, potem momenty
 
 Film z wyjazdu najlepiej działa w kolejności, w jakiej wszystko się wydarzyło. Chronologia to fabuła. Dobry szkielet:
@@ -59,6 +61,8 @@ Muzyka zamienia ciąg nagrań w film. Wybierz ją przed cięciem, nie po.
 - **Tnij na beat**: częściej w energicznych fragmentach, rzadziej w spokojnych. Długie ujęcia z drona pasują do spokojnych części.
 - Niech muzyka **kończy się na końcu frazy**, a nie w pół dźwięku.
 - Jeśli film trafi na YouTube, użyj muzyki, której wolno ci użyć (bez tantiem, CC0, z licencją). Inaczej film może dostać roszczenie.
+
+[[foto kanion-z-gory|Marble Canyon z góry: takim ujęciem warto otworzyć rozdział]]
 
 ## 6. Zrób go krótszym, niż ci się wydaje
 
