@@ -53,6 +53,8 @@ Film z wyjazdu najlepiej działa w kolejności, w jakiej wszystko się wydarzył
 
 [[cta]]
 
+[[foto app/muzyka|Biblioteka muzyki w Montaroo: ponad 600 utworów według nastroju i tempa, wybieranych tak/nie jak fiszki]]
+
 ## 5. Tnij do muzyki
 
 Muzyka zamienia ciąg nagrań w film. Wybierz ją przed cięciem, nie po.
@@ -71,6 +73,8 @@ Jeśli tobie film wydaje się trochę za krótki, to dla wszystkich innych ma id
 ## 7. Wyeksportuj raz, w dobrej jakości
 
 Eksportuj w rozdzielczości, w której nagrywałeś (4K, jeśli większość materiału jest w 4K). Zachowaj oryginały, a gotowy film trzymaj w dwóch miejscach. To on jest tym, co naprawdę zostanie.
+
+[[foto app/edytor|Film z wyjazdu w edytorze Montaroo: ujęcia, napisy, rozdziały i muzyka, już pocięte do rytmu]]
 
 ## Skrót: niech komputer zrobi kroki 3–6
 

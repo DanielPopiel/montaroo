@@ -57,6 +57,8 @@ Na co patrzeć, jeśli program ma zrobić robotę za ciebie:
 - **Tnie do muzyki.** To była magia Quika i dalej to sprawia, że film wygląda na zmontowany.
 - **Działa na twoim komputerze.** Wysyłanie 100 GB materiału 4K do edytora w chmurze trwa, a rodzinne nagrania niekoniecznie chcesz trzymać na cudzym serwerze.
 
+[[foto app/edytor|Film z wyjazdu w edytorze Montaroo: ujęcia, napisy, rozdziały i muzyka, już pocięte do rytmu]]
+
 ## Czego używam ja: Montaroo (uczciwie: to mój program)
 
 Jestem pilotem liniowym i przez lata miałem dokładnie ten problem: dużo nagrań z GoPro, drona i telefonów, komputer z Windows i zero czasu na oś czasu. Więc napisałem **Montaroo**, program na Windows, który montuje cały wyjazd za ciebie.

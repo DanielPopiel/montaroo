@@ -175,7 +175,7 @@ h1,h2,h3{font-family:Gabarito,Inter,sans-serif;font-weight:800;line-height:1.08;
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:10px 0 50px}
 .karta{display:flex;flex-direction:column;background:var(--karta);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--noc);box-shadow:0 1px 0 #10251F12;transition:transform .2s}
 .foto{margin:6px 0 34px;max-width:1100px}.foto img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;display:block}.foto figcaption{font:500 14px Inter,sans-serif;color:var(--cichy);margin-top:10px}
-.prose .foto{margin:30px 0}.graf{margin:30px 0}.graf svg{width:100%;height:auto;display:block}
+.prose .foto{margin:30px 0}.foto.ekran img{aspect-ratio:auto;object-fit:contain;border-radius:14px;box-shadow:0 12px 40px #10251F40}.graf{margin:30px 0}.graf svg{width:100%;height:auto;display:block}
 .karta:hover{transform:translateY(-3px)}.karta img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}
 .karta div{padding:18px 20px 22px}.karta h2,.karta h3{font-size:23px;margin:0 0 8px}.karta p{margin:0;color:var(--cichy);font-size:16px;line-height:1.55}
 .karta .k{margin-bottom:8px}
@@ -322,7 +322,12 @@ def grafika(nazwa, lang):
 
 
 def wstawki(src, lang):
-    src = re.sub(r'^\[\[foto ([\w-]+)\|(.+?)\]\]$', lambda m: f'<figure class="foto"><img src="/assets/blog/foto/{m.group(1)}.jpg" alt="{esc(m.group(2))}" width="1280" height="720" loading="lazy"><figcaption>{esc(m.group(2))}</figcaption></figure>', src, flags=re.M)
+    def fig(m):
+        from PIL import Image
+        f, alt = m.group(1), m.group(2); w, h = Image.open(os.path.join(ROOT, 'assets', 'blog', 'foto', f + '.jpg')).size
+        kl = 'foto ekran' if f.startswith('app/') else 'foto'
+        return f'<figure class="{kl}"><img src="/assets/blog/foto/{f}.jpg" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy"><figcaption>{esc(alt)}</figcaption></figure>'
+    src = re.sub(r'^\[\[foto ([\w/-]+)\|(.+?)\]\]$', fig, src, flags=re.M)
     return re.sub(r'^\[\[grafika (\w+)\]\]$', lambda m: grafika(m.group(1), lang), src, flags=re.M)
 
 

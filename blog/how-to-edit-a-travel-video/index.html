@@ -77,7 +77,7 @@ h1,h2,h3{font-family:Gabarito,Inter,sans-serif;font-weight:800;line-height:1.08;
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:10px 0 50px}
 .karta{display:flex;flex-direction:column;background:var(--karta);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--noc);box-shadow:0 1px 0 #10251F12;transition:transform .2s}
 .foto{margin:6px 0 34px;max-width:1100px}.foto img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;display:block}.foto figcaption{font:500 14px Inter,sans-serif;color:var(--cichy);margin-top:10px}
-.prose .foto{margin:30px 0}.graf{margin:30px 0}.graf svg{width:100%;height:auto;display:block}
+.prose .foto{margin:30px 0}.foto.ekran img{aspect-ratio:auto;object-fit:contain;border-radius:14px;box-shadow:0 12px 40px #10251F40}.graf{margin:30px 0}.graf svg{width:100%;height:auto;display:block}
 .karta:hover{transform:translateY(-3px)}.karta img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}
 .karta div{padding:18px 20px 22px}.karta h2,.karta h3{font-size:23px;margin:0 0 8px}.karta p{margin:0;color:var(--cichy);font-size:16px;line-height:1.55}
 .karta .k{margin-bottom:8px}
@@ -152,7 +152,9 @@ footer b{font-family:Gabarito,sans-serif;color:var(--noc);font-size:16px}footer 
    <p class="wl-note">Beta for Windows 10/11 (zip, 670 MB). The checklist comes in the welcome email. No spam, unsubscribe any time. <a href="/privacy/">Privacy</a></p>
    <p class="wl-msg" role="status" aria-live="polite"></p>
   </form>
- </aside><h2 id="5-cut-to-the-music">5. Cut to the music</h2>
+ </aside><figure class="foto ekran"><img src="/assets/blog/foto/app/muzyka.jpg" alt="The music library in Montaroo: over 600 tracks sorted by mood and tempo, picked with yes/no like flashcards" width="1600" height="823" loading="lazy"><figcaption>The music library in Montaroo: over 600 tracks sorted by mood and tempo, picked with yes/no like flashcards</figcaption></figure>
+
+<h2 id="5-cut-to-the-music">5. Cut to the music</h2>
 <p>Music is what turns a sequence of clips into a film. Pick it before you cut, not after.</p>
 <ul>
 <li><strong>One track per chapter</strong> or one longer track for the whole film. Change the mood with the place.</li>
@@ -166,6 +168,8 @@ footer b{font-family:Gabarito,sans-serif;color:var(--noc);font-size:16px}footer 
 <p>If the film feels a little short to you, it is the right length for everyone else. For a 10-day trip, 8–12 minutes is plenty. Make a separate 30–60 second highlight for social media from the best moments.</p>
 <h2 id="7-export-once-in-good-quality">7. Export once, in good quality</h2>
 <p>Export in the resolution you filmed (4K if most of your footage is 4K), keep the original clips, and store the finished film in two places. That film is the thing you’ll actually keep.</p>
+<figure class="foto ekran"><img src="/assets/blog/foto/app/edytor.jpg" alt="A trip film in the Montaroo editor: shots, captions, chapters and music, already cut to the beat" width="1600" height="828" loading="lazy"><figcaption>A trip film in the Montaroo editor: shots, captions, chapters and music, already cut to the beat</figcaption></figure>
+
 <h2 id="the-shortcut-let-the-computer-do-steps-3-to-6">The shortcut: let the computer do steps 3 to 6</h2>
 <p>Steps 3–6 are where the hours go. That is exactly the part I automated. I’m an airline pilot, I fly a Boeing 737, and after years of unedited trips I built <strong>Montaroo</strong>, a Windows app that does this workflow for you.</p>
 <p>You give it the folder. Montaroo watches every clip, keeps the trip in chronological order, picks the best moments, cuts them to the music, and adds chapters by day, a route map and place titles. It runs <strong>offline</strong>: no account, no uploading your family videos anywhere. You still decide: you can swap shots, make it shorter or longer, and change the music.</p>

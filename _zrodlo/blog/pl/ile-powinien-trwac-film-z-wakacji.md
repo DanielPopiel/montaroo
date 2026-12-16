@@ -71,6 +71,8 @@ Wyższy limit nie znaczy, że trzeba go wykorzystać. Zwarty, 30–60-sekundowy 
 
 Są dobre powody, żeby film był dłuższy: wyjazd życia, archiwum, które dziadkowie będą oglądać powoli, albo film z rozmowami. Wtedy podziel go na **rozdziały** (jeden na dzień albo miejsce, każdy z tytułem), żeby dało się go śledzić i przerwać w dowolnym momencie. Z rozdziałami 20 minut mija szybciej niż 10 minut bez żadnej struktury.
 
+[[foto app/szablony|Szablony w Montaroo: każdy ustawia długość, format, muzykę i styl, np. skrót 3–5 min albo rolkę na 60 s]]
+
 ## Niech długością zajmie się program
 
 Wybieranie sekund z godzin nagrań to najwolniejsza część i dokładnie ją zautomatyzowałem w **Montaroo** – aplikacji na Windows do filmów z wyjazdów, którą tworzę. Wskazujesz folder, wybierasz, ile ma trwać film, a program wybiera najlepsze momenty, trzyma kolejność wyjazdu, dzieli film na rozdziały według dni i tnie do muzyki. Działa **offline**, bez wysyłania rodzinnych nagrań do chmury. Darmowa beta na Windows rusza na początku 2027 roku; potem jednorazowa opłata, bez subskrypcji.

@@ -53,6 +53,8 @@ A trip film works best in the order it happened. Chronological order is the stor
 
 [[cta]]
 
+[[foto app/muzyka|The music library in Montaroo: over 600 tracks sorted by mood and tempo, picked with yes/no like flashcards]]
+
 ## 5. Cut to the music
 
 Music is what turns a sequence of clips into a film. Pick it before you cut, not after.
@@ -71,6 +73,8 @@ If the film feels a little short to you, it is the right length for everyone els
 ## 7. Export once, in good quality
 
 Export in the resolution you filmed (4K if most of your footage is 4K), keep the original clips, and store the finished film in two places. That film is the thing you’ll actually keep.
+
+[[foto app/edytor|A trip film in the Montaroo editor: shots, captions, chapters and music, already cut to the beat]]
 
 ## The shortcut: let the computer do steps 3 to 6
 

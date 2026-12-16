@@ -57,6 +57,8 @@ What to look for if you want the app to do the work:
 - **It cuts to the music.** That was Quik’s magic and it is still what makes a video feel edited.
 - **It runs on your PC.** Uploading 100 GB of 4K footage to a cloud editor is slow and you may not want your family videos on someone else’s server.
 
+[[foto app/edytor|A trip film in the Montaroo editor: shots, captions, chapters and music, already cut to the beat]]
+
 ## What I use: Montaroo (full disclosure, I built it)
 
 I’m an airline pilot, and I had the Quik problem for years: lots of GoPro, drone and phone footage, a Windows PC, no time for a timeline. So I wrote **Montaroo**, a Windows app that edits a whole trip for you.

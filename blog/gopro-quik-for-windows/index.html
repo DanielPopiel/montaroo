@@ -77,7 +77,7 @@ h1,h2,h3{font-family:Gabarito,Inter,sans-serif;font-weight:800;line-height:1.08;
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:10px 0 50px}
 .karta{display:flex;flex-direction:column;background:var(--karta);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--noc);box-shadow:0 1px 0 #10251F12;transition:transform .2s}
 .foto{margin:6px 0 34px;max-width:1100px}.foto img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;display:block}.foto figcaption{font:500 14px Inter,sans-serif;color:var(--cichy);margin-top:10px}
-.prose .foto{margin:30px 0}.graf{margin:30px 0}.graf svg{width:100%;height:auto;display:block}
+.prose .foto{margin:30px 0}.foto.ekran img{aspect-ratio:auto;object-fit:contain;border-radius:14px;box-shadow:0 12px 40px #10251F40}.graf{margin:30px 0}.graf svg{width:100%;height:auto;display:block}
 .karta:hover{transform:translateY(-3px)}.karta img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}
 .karta div{padding:18px 20px 22px}.karta h2,.karta h3{font-size:23px;margin:0 0 8px}.karta p{margin:0;color:var(--cichy);font-size:16px;line-height:1.55}
 .karta .k{margin-bottom:8px}
@@ -183,6 +183,8 @@ footer b{font-family:Gabarito,sans-serif;color:var(--noc);font-size:16px}footer 
 <li><strong>It cuts to the music.</strong> That was Quik’s magic and it is still what makes a video feel edited.</li>
 <li><strong>It runs on your PC.</strong> Uploading 100 GB of 4K footage to a cloud editor is slow and you may not want your family videos on someone else’s server.</li>
 </ul>
+<figure class="foto ekran"><img src="/assets/blog/foto/app/edytor.jpg" alt="A trip film in the Montaroo editor: shots, captions, chapters and music, already cut to the beat" width="1600" height="828" loading="lazy"><figcaption>A trip film in the Montaroo editor: shots, captions, chapters and music, already cut to the beat</figcaption></figure>
+
 <h2 id="what-i-use-montaroo-full-disclosure-i-built-it">What I use: Montaroo (full disclosure, I built it)</h2>
 <p>I’m an airline pilot, and I had the Quik problem for years: lots of GoPro, drone and phone footage, a Windows PC, no time for a timeline. So I wrote <strong>Montaroo</strong>, a Windows app that edits a whole trip for you.</p>
 <p>You point it at a folder. It watches every clip, keeps the trip in chronological order, picks the best moments, cuts them to the beat of the music and adds chapters by day, a route map and place titles. It runs <strong>offline</strong>: no account, and your clips never leave your computer. Our 10-day road trip through the US national parks was <strong>1,434 clips</strong>. Montaroo turned them into a film we actually watch.</p>

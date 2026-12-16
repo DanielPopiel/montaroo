@@ -77,7 +77,7 @@ h1,h2,h3{font-family:Gabarito,Inter,sans-serif;font-weight:800;line-height:1.08;
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:10px 0 50px}
 .karta{display:flex;flex-direction:column;background:var(--karta);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--noc);box-shadow:0 1px 0 #10251F12;transition:transform .2s}
 .foto{margin:6px 0 34px;max-width:1100px}.foto img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;display:block}.foto figcaption{font:500 14px Inter,sans-serif;color:var(--cichy);margin-top:10px}
-.prose .foto{margin:30px 0}.graf{margin:30px 0}.graf svg{width:100%;height:auto;display:block}
+.prose .foto{margin:30px 0}.foto.ekran img{aspect-ratio:auto;object-fit:contain;border-radius:14px;box-shadow:0 12px 40px #10251F40}.graf{margin:30px 0}.graf svg{width:100%;height:auto;display:block}
 .karta:hover{transform:translateY(-3px)}.karta img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}
 .karta div{padding:18px 20px 22px}.karta h2,.karta h3{font-size:23px;margin:0 0 8px}.karta p{margin:0;color:var(--cichy);font-size:16px;line-height:1.55}
 .karta .k{margin-bottom:8px}
@@ -132,7 +132,7 @@ footer b{font-family:Gabarito,sans-serif;color:var(--noc);font-size:16px}footer 
    <p class="wl-note">Beta na Windows 10/11 (zip, 670 MB). Checklista przyjdzie w mailu powitalnym. Bez spamu, wypiszesz się w każdej chwili. <a href="/pl/prywatnosc/">Prywatność</a></p>
    <p class="wl-msg" role="status" aria-live="polite"></p>
   </form>
- </aside><figure class="foto"><img src="/assets/blog/foto/grand-canyon.jpg" alt="Wielki Kanion z helikoptera, jedno z naszych 1 434 nagrań" width="1280" height="720" loading="lazy"><figcaption>Wielki Kanion z helikoptera, jedno z naszych 1 434 nagrań</figcaption></figure>
+ </aside><figure class="foto"><img src="/assets/blog/foto/grand-canyon.jpg" alt="Wielki Kanion z helikoptera, jedno z naszych 1 434 nagrań" width="1920" height="1080" loading="lazy"><figcaption>Wielki Kanion z helikoptera, jedno z naszych 1 434 nagrań</figcaption></figure>
 
 <h2 id="co-na-komputerze-z-windows">Co na komputerze z Windows</h2>
 <h3>Jeśli chcesz montować sam</h3>
@@ -147,6 +147,8 @@ footer b{font-family:Gabarito,sans-serif;color:var(--noc);font-size:16px}footer 
 <li>da <strong>długim ujęciom z drona</strong> czas, np. jako ujęcie otwierające z tytułem,</li>
 <li>działa <strong>offline</strong> na komputerze, żeby nie wysyłać nigdzie 100 GB materiału 4K.</li>
 </ul>
+<figure class="foto ekran"><img src="/assets/blog/foto/app/start.jpg" alt="Ekran startowy Montaroo: wybierz folder albo pokaż kod QR, żeby wszyscy wysłali nagrania z telefonów" width="1600" height="776" loading="lazy"><figcaption>Ekran startowy Montaroo: wybierz folder albo pokaż kod QR, żeby wszyscy wysłali nagrania z telefonów</figcaption></figure>
+
 <h2 id="co-zbudowalem-do-tego-montaroo">Co zbudowałem do tego: Montaroo</h2>
 <p>Jestem pilotem liniowym, więc ujęcia z powietrza to moja słabość. Po tym wyjeździe chciałem film, w którym każdy dzień otwiera ujęcie z drona, tytuł leży na szerokim kadrze z góry, a wszystko jest pocięte do muzyki. Nie znalazłem programu na komputer, który zrobi to z całego wyjazdu, więc napisałem <strong>Montaroo</strong>.</p>
 <p>Dajesz mu folder ze wszystkim: dron, Osmo, GoPro, telefony. Montaroo ogląda każde nagranie, układa dni po kolei, wybiera najlepsze momenty, tnie do rytmu i dodaje rozdziały na dni, mapę trasy i nazwy miejsc. Działa offline na Windows, bez konta.</p>

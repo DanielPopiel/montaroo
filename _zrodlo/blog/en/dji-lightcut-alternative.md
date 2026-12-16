@@ -53,6 +53,8 @@ Look for an automatic editor that can:
 - give **long drone shots room to breathe**, for example as the opening shot with the title,
 - run **offline** on your PC, so you don’t upload 100 GB of 4K footage anywhere.
 
+[[foto app/start|Montaroo start screen: choose a folder, or show a QR code so everyone can send clips from their phones]]
+
 ## What I built for this: Montaroo
 
 I’m an airline pilot, so aerial footage is a bit of an obsession. After that road trip I wanted a film where the drone shots open each day, the title sits on a wide aerial, and everything is cut to the music. I couldn’t find a desktop app that did that for a whole trip, so I built **Montaroo**.

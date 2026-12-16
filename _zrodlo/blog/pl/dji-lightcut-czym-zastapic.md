@@ -53,6 +53,8 @@ Szukaj montażu automatycznego, który:
 - da **długim ujęciom z drona** czas, np. jako ujęcie otwierające z tytułem,
 - działa **offline** na komputerze, żeby nie wysyłać nigdzie 100 GB materiału 4K.
 
+[[foto app/start|Ekran startowy Montaroo: wybierz folder albo pokaż kod QR, żeby wszyscy wysłali nagrania z telefonów]]
+
 ## Co zbudowałem do tego: Montaroo
 
 Jestem pilotem liniowym, więc ujęcia z powietrza to moja słabość. Po tym wyjeździe chciałem film, w którym każdy dzień otwiera ujęcie z drona, tytuł leży na szerokim kadrze z góry, a wszystko jest pocięte do muzyki. Nie znalazłem programu na komputer, który zrobi to z całego wyjazdu, więc napisałem **Montaroo**.

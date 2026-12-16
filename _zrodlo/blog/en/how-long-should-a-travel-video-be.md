@@ -71,6 +71,8 @@ A longer limit doesn’t mean you should use it. For travel highlights, a tight 
 
 There are good reasons to go longer: a once-in-a-lifetime trip, a family archive that grandparents will watch slowly, or a film with interviews and speech. In that case, use **chapters** (one per day or place, each with a title) so viewers can follow and pause. Chapters make a 20-minute film feel shorter than an unstructured 10-minute one.
 
+[[foto app/szablony|Templates in Montaroo: each one sets length, format, music and style, e.g. a 3–5 minute cut or a 60-second Reel]]
+
 ## Let the software handle the length
 
 Choosing seconds from hours of footage is the slow part, and it’s exactly what I automated in **Montaroo**, a Windows app I’m building for trip films. You point it at the folder, choose how long the film should be, and it picks the best moments, keeps the trip in order, splits it into chapters by day and cuts it to the music. It runs **offline**, with no uploading of your family videos. The free beta opens for Windows in early 2027; after that it will be a one-time purchase, with no subscription.

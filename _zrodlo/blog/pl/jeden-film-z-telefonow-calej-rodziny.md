@@ -80,6 +80,8 @@ Jeśli dopiero zaczynasz z montażem, sam proces cięcia opisuje nasz poradnik [
 
 Film to nagroda dla każdego, kto wrzucił swoje nagrania. Odeślij go tą samą drogą: jeden link na rodzinnej grupie i krótka pionowa wersja na social media. Kto zobaczy efekt, następnym razem dużo chętniej wrzuci oryginały.
 
+[[foto app/start|Ekran startowy Montaroo: wybierz folder albo pokaż kod QR, żeby wszyscy wysłali nagrania z telefonów]]
+
 ## Niech zbieraniem i układaniem zajmie się program
 
 Zbieranie plików, wyrównywanie zegarów, grupowanie powtórek i wybieranie najlepszych sekund to dokładnie ta wolna część, którą zautomatyzowałem w **Montaroo** – aplikacji na Windows do filmów z wyjazdów, którą tworzę. Wskazujesz folder z nagraniami ze wszystkich telefonów, kamer i drona, a program układa je w kolejności wyjazdu, wybiera najlepsze momenty, dzieli film na rozdziały według dni i tnie do muzyki. Działa **offline**, więc rodzinne nagrania nie opuszczają twojego komputera. Darmowa beta na Windows jest już do pobrania; później jednorazowa opłata, bez subskrypcji.

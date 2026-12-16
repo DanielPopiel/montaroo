@@ -77,7 +77,7 @@ h1,h2,h3{font-family:Gabarito,Inter,sans-serif;font-weight:800;line-height:1.08;
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:10px 0 50px}
 .karta{display:flex;flex-direction:column;background:var(--karta);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--noc);box-shadow:0 1px 0 #10251F12;transition:transform .2s}
 .foto{margin:6px 0 34px;max-width:1100px}.foto img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;display:block}.foto figcaption{font:500 14px Inter,sans-serif;color:var(--cichy);margin-top:10px}
-.prose .foto{margin:30px 0}.graf{margin:30px 0}.graf svg{width:100%;height:auto;display:block}
+.prose .foto{margin:30px 0}.foto.ekran img{aspect-ratio:auto;object-fit:contain;border-radius:14px;box-shadow:0 12px 40px #10251F40}.graf{margin:30px 0}.graf svg{width:100%;height:auto;display:block}
 .karta:hover{transform:translateY(-3px)}.karta img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}
 .karta div{padding:18px 20px 22px}.karta h2,.karta h3{font-size:23px;margin:0 0 8px}.karta p{margin:0;color:var(--cichy);font-size:16px;line-height:1.55}
 .karta .k{margin-bottom:8px}
@@ -132,7 +132,7 @@ footer b{font-family:Gabarito,sans-serif;color:var(--noc);font-size:16px}footer 
    <p class="wl-note">Beta for Windows 10/11 (zip, 670 MB). The checklist comes in the welcome email. No spam, unsubscribe any time. <a href="/privacy/">Privacy</a></p>
    <p class="wl-msg" role="status" aria-live="polite"></p>
   </form>
- </aside><figure class="foto"><img src="/assets/blog/foto/grand-canyon.jpg" alt="Grand Canyon from the helicopter, one of our 1,434 clips" width="1280" height="720" loading="lazy"><figcaption>Grand Canyon from the helicopter, one of our 1,434 clips</figcaption></figure>
+ </aside><figure class="foto"><img src="/assets/blog/foto/grand-canyon.jpg" alt="Grand Canyon from the helicopter, one of our 1,434 clips" width="1920" height="1080" loading="lazy"><figcaption>Grand Canyon from the helicopter, one of our 1,434 clips</figcaption></figure>
 
 <h2 id="options-on-a-windows-pc">Options on a Windows PC</h2>
 <h3>If you want to edit yourself</h3>
@@ -147,6 +147,8 @@ footer b{font-family:Gabarito,sans-serif;color:var(--noc);font-size:16px}footer 
 <li>give <strong>long drone shots room to breathe</strong>, for example as the opening shot with the title,</li>
 <li>run <strong>offline</strong> on your PC, so you don’t upload 100 GB of 4K footage anywhere.</li>
 </ul>
+<figure class="foto ekran"><img src="/assets/blog/foto/app/start.jpg" alt="Montaroo start screen: choose a folder, or show a QR code so everyone can send clips from their phones" width="1600" height="776" loading="lazy"><figcaption>Montaroo start screen: choose a folder, or show a QR code so everyone can send clips from their phones</figcaption></figure>
+
 <h2 id="what-i-built-for-this-montaroo">What I built for this: Montaroo</h2>
 <p>I’m an airline pilot, so aerial footage is a bit of an obsession. After that road trip I wanted a film where the drone shots open each day, the title sits on a wide aerial, and everything is cut to the music. I couldn’t find a desktop app that did that for a whole trip, so I built <strong>Montaroo</strong>.</p>
 <p>You give it the folder with everything: drone, Osmo, GoPro, phones. Montaroo watches every clip, keeps the days in order, picks the best moments, cuts to the beat and adds chapters by day, a route map and place titles. It works offline on Windows, with no account.</p>

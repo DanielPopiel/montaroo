@@ -77,7 +77,7 @@ h1,h2,h3{font-family:Gabarito,Inter,sans-serif;font-weight:800;line-height:1.08;
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:10px 0 50px}
 .karta{display:flex;flex-direction:column;background:var(--karta);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--noc);box-shadow:0 1px 0 #10251F12;transition:transform .2s}
 .foto{margin:6px 0 34px;max-width:1100px}.foto img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;display:block}.foto figcaption{font:500 14px Inter,sans-serif;color:var(--cichy);margin-top:10px}
-.prose .foto{margin:30px 0}.graf{margin:30px 0}.graf svg{width:100%;height:auto;display:block}
+.prose .foto{margin:30px 0}.foto.ekran img{aspect-ratio:auto;object-fit:contain;border-radius:14px;box-shadow:0 12px 40px #10251F40}.graf{margin:30px 0}.graf svg{width:100%;height:auto;display:block}
 .karta:hover{transform:translateY(-3px)}.karta img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}
 .karta div{padding:18px 20px 22px}.karta h2,.karta h3{font-size:23px;margin:0 0 8px}.karta p{margin:0;color:var(--cichy);font-size:16px;line-height:1.55}
 .karta .k{margin-bottom:8px}
@@ -102,7 +102,7 @@ footer b{font-family:Gabarito,sans-serif;color:var(--noc);font-size:16px}footer 
  <div class="hero">
   <h1>How long should a travel video be? Real numbers from a 1,434-clip trip</h1>
   <p class="lead">The right length for a travel video depends on who watches it. Practical lengths for a family trip film, YouTube and Reels/Shorts, plus how 1,434 clips became a 12-minute film.</p>
-  <div class="meta"><img src="/brand/logo/png/montaroo-znak-kolor-ciemne-64.png" alt="" width="36" height="36"><span>Daniel Popiel</span><span><time datetime="2026-12-08">8 December 2026</time></span><span>5 min read</span></div>
+  <div class="meta"><img src="/brand/logo/png/montaroo-znak-kolor-ciemne-64.png" alt="" width="36" height="36"><span>Daniel Popiel</span><span><time datetime="2026-12-08">8 December 2026</time></span><span>6 min read</span></div>
  </div>
  <figure class="foto"><img src="/assets/blog/foto/monument-valley.jpg" alt="Monument Valley, one of the 1,434 clips from our trip" width="1280" height="720" fetchpriority="high"><figcaption>Monument Valley, one of the 1,434 clips from our trip</figcaption></figure>
  <div class="lay">
@@ -160,10 +160,12 @@ footer b{font-family:Gabarito,sans-serif;color:var(--noc);font-size:16px}footer 
 <li><strong>Watch it once without stopping.</strong> Where you’re tempted to look at your phone, cut.</li>
 <li><strong>Make two versions.</strong> The long trip film for the family archive and a short highlight for social media. Trying to make one video do both jobs is how you end up with a 25-minute film nobody finishes.</li>
 </ol>
-<figure class="foto"><img src="/assets/blog/foto/grand-canyon.jpg" alt="Grand Canyon from the helicopter, one of our 1,434 clips" width="1280" height="720" loading="lazy"><figcaption>Grand Canyon from the helicopter, one of our 1,434 clips</figcaption></figure>
+<figure class="foto"><img src="/assets/blog/foto/grand-canyon.jpg" alt="Grand Canyon from the helicopter, one of our 1,434 clips" width="1920" height="1080" loading="lazy"><figcaption>Grand Canyon from the helicopter, one of our 1,434 clips</figcaption></figure>
 
 <h2 id="when-a-longer-film-is-fine">When a longer film is fine</h2>
 <p>There are good reasons to go longer: a once-in-a-lifetime trip, a family archive that grandparents will watch slowly, or a film with interviews and speech. In that case, use <strong>chapters</strong> (one per day or place, each with a title) so viewers can follow and pause. Chapters make a 20-minute film feel shorter than an unstructured 10-minute one.</p>
+<figure class="foto ekran"><img src="/assets/blog/foto/app/szablony.jpg" alt="Templates in Montaroo: each one sets length, format, music and style, e.g. a 3–5 minute cut or a 60-second Reel" width="1600" height="816" loading="lazy"><figcaption>Templates in Montaroo: each one sets length, format, music and style, e.g. a 3–5 minute cut or a 60-second Reel</figcaption></figure>
+
 <h2 id="let-the-software-handle-the-length">Let the software handle the length</h2>
 <p>Choosing seconds from hours of footage is the slow part, and it’s exactly what I automated in <strong>Montaroo</strong>, a Windows app I’m building for trip films. You point it at the folder, choose how long the film should be, and it picks the best moments, keeps the trip in order, splits it into chapters by day and cuts it to the music. It runs <strong>offline</strong>, with no uploading of your family videos. The free beta opens for Windows in early 2027; after that it will be a one-time purchase, with no subscription.</p>
 <h2 id="faq">FAQ</h2>
