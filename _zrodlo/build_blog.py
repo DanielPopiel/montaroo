@@ -285,6 +285,9 @@ GRAF = {
  'urzadzenia': {
   'en': ('Five devices, one timeline', ['Phone 1', 'Phone 2', 'Phone 3', 'Drone', 'Action cam'], 'One folder', 'Sorted by recording time', ['Day 1', 'Day 2', 'Day 3']),
   'pl': ('Pięć urządzeń, jedna oś czasu', ['Telefon 1', 'Telefon 2', 'Telefon 3', 'Dron', 'Kamerka'], 'Jeden folder', 'Ułożone według czasu nagrania', ['Dzień 1', 'Dzień 2', 'Dzień 3'])},
+    'licencje': {
+  'en': ('Free music for a travel video: how safe is it?', [('CC0 / public domain', 'no credit, no conditions'), ('Audio libraries in an app', 'safe inside that app or platform'), ('CC BY', 'free, but credit the artist'), ('CC BY-NC', 'not for monetised or business videos'), ('Your favourite hit', 'muted, blocked or claimed')]),
+  'pl': ('Darmowa muzyka do filmu z wakacji: jak bezpieczna?', [('CC0 / domena publiczna', 'bez podpisu, bez warunków'), ('Biblioteka w aplikacji', 'bezpieczna w tej aplikacji lub serwisie'), ('CC BY', 'za darmo, ale podpisz autora'), ('CC BY-NC', 'nie do filmów zarabiających ani firmowych'), ('Twój ulubiony hit', 'wyciszenie, blokada albo roszczenie')])},
 }
 KOL = ['#E2642A', '#F2B544', '#8FC3AE', '#5B8DEF', '#C77DBA']
 
@@ -300,6 +303,13 @@ def grafika(nazwa, lang):
             svg += f'<rect x="390" y="{y+8}" width="{sz}" height="44" rx="10" fill="{KOL[i]}"/>'
         h = 78 + 3 * 96 + 36
         svg = f'<text x="40" y="44" font-size="24" font-weight="700" fill="#F4E9D6">{esc(tyt)}</text>' + svg + f'<text x="40" y="{h-24}" font-size="19" fill="#8FC3AE">{esc(stopka)}</text>'
+    elif nazwa == 'licencje':
+        tyt, rows = g; svg = f'<text x="40" y="44" font-size="22" font-weight="700" fill="#F4E9D6">{esc(tyt)}</text>'
+        kol = ['#8FC3AE', '#5B8DEF', '#F2B544', '#E2642A', '#C77DBA']
+        for i, (a, b) in enumerate(rows):
+            y = 74 + i * 58
+            svg += f'<rect x="40" y="{y}" width="14" height="44" rx="7" fill="{kol[i]}"/><text x="72" y="{y+20}" font-size="19" font-weight="800" fill="{kol[i]}">{esc(a)}</text><text x="72" y="{y+40}" font-size="16" fill="#F4E9D6">{esc(b)}</text>'
+        h = 74 + 5 * 58 + 20
     else:
         tyt, urz, folder, podpis, dni = g; svg = f'<text x="40" y="44" font-size="22" font-weight="700" fill="#F4E9D6">{esc(tyt)}</text>'
         for i, n in enumerate(urz):
