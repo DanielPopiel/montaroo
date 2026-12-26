@@ -183,14 +183,15 @@ footer a{color:var(--cichy);text-underline-offset:3px}footer a:hover{color:var(-
 }
 '''
 
-CF_TOKEN = ''   # identyfikator strony w Cloudflare Web Analytics (jawny, jest w kodzie strony); pusty = licznik wyłączony
+CF_TOKEN = 'b63677b599c84b64be9f2d2a1f5a0d60'   # identyfikator strony w Cloudflare Web Analytics (jawny, jest w kodzie strony); pusty = licznik wyłączony
+LICZ_ZAPISY = False   # True = zgłaszaj wysłany formularz bety jako „/klik-zapis”
 
 def licznik():
     """Licznik wejść bez cookies. cel('zapis') = wysłany formularz bety, liczony jako odsłona „/klik-zapis” (bez adresu e-mail)."""
     if not CF_TOKEN:
         return ''
-    return ("<script>window.cel=n=>{const p=location.pathname+location.search+location.hash;try{history.pushState({},'','/klik-'+n);setTimeout(()=>history.replaceState({},'',p),400)}catch(_){}}</script>\n"
-            "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"" + CF_TOKEN + "\"}'></script>\n")
+    cel = ("<script>window.cel=n=>{const p=location.pathname+location.search+location.hash;try{history.pushState({},'','/klik-'+n);setTimeout(()=>history.replaceState({},'',p),400)}catch(_){}}</script>\n" if LICZ_ZAPISY else '')
+    return (cel + "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"" + CF_TOKEN + "\"}'></script>\n")
 
 def pixel_parts(L):
     """(css, html banera zgody, js) piksela Meta – puste, gdy PIXEL_ID nie ustawiony. Używane też przez build_historia.py."""
