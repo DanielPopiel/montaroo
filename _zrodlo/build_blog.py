@@ -111,7 +111,7 @@ document.querySelectorAll('form.wl').forEach(f=>{
   b.disabled=true;
   try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});const j=await r.json().catch(()=>({}));
    if(r.ok&&j.success!==false){const tel=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.userAgentData||{}).mobile;
-    f.classList.add('done');m.innerHTML=tel?MSG.tel:MSG.dl;if(!tel)pobierz();if(window.mlead)mlead()}else throw 0}
+    f.classList.add('done');m.innerHTML=tel?MSG.tel:MSG.dl;if(!tel)pobierz();if(window.cel)cel('zapis');if(window.mlead)mlead()}else throw 0}
   catch(_){m.className='wl-msg err';m.textContent=MSG.err;b.disabled=false}
  });
 });''' % (json.dumps({'ok': L['ok'], 'err': L['err'], 'bad': L['bad'], 'dl': bh.DL_MSG['en' if L['base'] == '/blog/' else 'pl']['ok'].format(u=bh.DL_URL),
@@ -224,7 +224,7 @@ def szkielet(L, lang, *, title, desc, canon, alt_pairs, og_img, ld, body, otype=
 <footer><b>{bs.T[lang]['tagline']}</b><span>© 2026 Montaroo · <a href="{L['home']}">montaroo.com</a> · <a href="{L['base']}">{L['blog']}</a> · {legal}{(' · <a href="#" id="cs">' + bs.T[lang]['c_set'] + '</a>') if cb_html else ''}</span></footer>{cb_html}
 <script>{form_js(L)}
 {px_js}</script>
-</body>
+{bs.licznik()}</body>
 </html>
 '''
 

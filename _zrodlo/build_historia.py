@@ -250,12 +250,12 @@ function pobierz(){{const a=document.createElement('a');a.href=DL;a.download='';
   b.disabled=true;
   try{{const r=await fetch(f.action,{{method:'POST',body:new FormData(f),headers:{{Accept:'application/json'}}}});const j=await r.json().catch(()=>({{}}));
    if(r.ok&&j.success!==false){{const tel=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.userAgentData||{{}}).mobile;
-    f.classList.add('done');m.innerHTML=tel?MSG.tel:MSG.dl;if(!tel)pobierz();if(window.mlead)mlead()}}else throw 0}}
+    f.classList.add('done');m.innerHTML=tel?MSG.tel:MSG.dl;if(!tel)pobierz();if(window.cel)cel('zapis');if(window.mlead)mlead()}}else throw 0}}
   catch(_){{m.className='wl-msg err';m.textContent=MSG.err;b.disabled=false}}
  }});
 }})();
 {px_js}</script>
-</body>
+{bs.licznik()}</body>
 </html>
 '''
 
