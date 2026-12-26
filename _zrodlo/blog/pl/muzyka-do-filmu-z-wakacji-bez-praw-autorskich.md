@@ -70,7 +70,7 @@ Legalność to połowa sprawy. Druga połowa to pytanie, czy muzyka w ogóle pas
 
 ## Jak to robi Montaroo
 
-Znalezienie utworu, sprawdzenie licencji i pocięcie nagrań w jego rytm to najwolniejsza część. W **Montaroo**, aplikacji na Windows do filmów z wyjazdów, którą buduję, muzyka jest w zestawie: ponad 600 utworów ułożonych według nastroju i tempa, które przeglądasz szybkim „tak/nie”. Potem aplikacja sama tnie nagrania z wyjazdu w rytm wybranej muzyki. Działa offline, na Twoim komputerze. Darmowa beta na Windows jest już do pobrania; później będzie jednorazowa opłata, bez abonamentu.
+Znalezienie utworu, sprawdzenie licencji i pocięcie nagrań w jego rytm to najwolniejsza część. W **[Montaroo](/pl/)**, aplikacji na Windows do filmów z wyjazdów, którą buduję, muzyka jest w zestawie: ponad 600 utworów ułożonych według nastroju i tempa, które przeglądasz szybkim „tak/nie”. Potem aplikacja sama tnie nagrania z wyjazdu w rytm wybranej muzyki. Działa offline, na Twoim komputerze. Darmowa beta na Windows jest już do pobrania; później będzie jednorazowa opłata, bez abonamentu.
 
 Jeśli zastanawiasz się też, jak długi ma być film, zajrzyj do wpisu [ile powinien trwać film z wakacji](/pl/blog/ile-powinien-trwac-film-z-wakacji/), a o całym montażu – do poradnika [jak zmontować film z wakacji](/pl/blog/jak-zmontowac-film-z-wakacji/).
 

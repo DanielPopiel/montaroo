@@ -11,7 +11,7 @@ pair: combine-videos-from-multiple-phones
 
 Każdy rodzinny wyjazd kończy się tak samo. Wszyscy coś nagrali. Mama ma zachód słońca, dzieci zabawne momenty, ktoś ma drona, ktoś inny kamerkę. Tydzień później nagrania leżą na pięciu urządzeniach, większości nikt nie widział, a „film z wyjazdu” nigdy nie powstaje.
 
-Najtrudniejszy nie jest montaż. Najtrudniej jest **zebrać wszystko w jednym miejscu, w dobrej jakości i we właściwej kolejności**. Ten poradnik pokazuje to krok po kroku, razem z tym, czego nauczył nas nasz 10-dniowy wyjazd do USA: **1 434 nagrania** z drona i kilku telefonów, z których powstał film na ok. 12 minut.
+Najtrudniejszy nie jest montaż. Najtrudniej jest **zebrać wszystko w jednym miejscu, w dobrej jakości i we właściwej kolejności**. Ten poradnik pokazuje to krok po kroku, razem z tym, czego nauczył nas nasz 10-dniowy wyjazd do USA: **1 434 nagrania** z drona i kilku telefonów, z których powstał film na ok. 12 minut.
 
 ## Dlaczego nagrania z kilku telefonów tak trudno zmontować
 
@@ -84,7 +84,7 @@ Film to nagroda dla każdego, kto wrzucił swoje nagrania. Odeślij go tą samą
 
 ## Niech zbieraniem i układaniem zajmie się program
 
-Zbieranie plików, wyrównywanie zegarów, grupowanie powtórek i wybieranie najlepszych sekund to dokładnie ta wolna część, którą zautomatyzowałem w **Montaroo** – aplikacji na Windows do filmów z wyjazdów, którą tworzę. Wskazujesz folder z nagraniami ze wszystkich telefonów, kamer i drona, a program układa je w kolejności wyjazdu, wybiera najlepsze momenty, dzieli film na rozdziały według dni i tnie do muzyki. Działa **offline**, więc rodzinne nagrania nie opuszczają twojego komputera. Darmowa beta na Windows jest już do pobrania; później jednorazowa opłata, bez subskrypcji.
+Zbieranie plików, wyrównywanie zegarów, grupowanie powtórek i wybieranie najlepszych sekund to dokładnie ta wolna część, którą zautomatyzowałem w **[Montaroo](/pl/)** – aplikacji na Windows do filmów z wyjazdów, którą tworzę. Wskazujesz folder z nagraniami ze wszystkich telefonów, kamer i drona, a program układa je w kolejności wyjazdu, wybiera najlepsze momenty, dzieli film na rozdziały według dni i tnie do muzyki. Działa **offline**, więc rodzinne nagrania nie opuszczają twojego komputera. Darmowa beta na Windows jest już do pobrania; później jednorazowa opłata, bez subskrypcji.
 
 ## Najczęstsze pytania
 

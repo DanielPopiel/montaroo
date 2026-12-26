@@ -84,7 +84,7 @@ The film is a reward for everyone who uploaded. Send it back the same way: one l
 
 ## Let the software do the collecting and sorting
 
-Collecting files, aligning clocks, grouping duplicates and choosing the best seconds is exactly the slow part I automated in **Montaroo**, the Windows app for trip films that I am building. You point it at a folder with footage from all the phones, cameras and the drone, it puts everything in the order of the trip, picks the best moments, splits the film into chapters by day and cuts it to music. It works **offline**, so family footage never leaves your computer. The free beta for Windows is available now; later there will be a one-time payment, no subscription.
+Collecting files, aligning clocks, grouping duplicates and choosing the best seconds is exactly the slow part I automated in **[Montaroo](/)**, the Windows app for trip films that I am building. You point it at a folder with footage from all the phones, cameras and the drone, it puts everything in the order of the trip, picks the best moments, splits the film into chapters by day and cuts it to music. It works **offline**, so family footage never leaves your computer. The free beta for Windows is available now; later there will be a one-time payment, no subscription.
 
 ## FAQ
 

@@ -4,8 +4,9 @@ seo_title: Ile powinien trwać film z wakacji? (Film, YouTube, Reels – 2026)
 desc: Długość filmu z wakacji zależy od tego, kto go obejrzy. Sprawdzone długości filmu dla rodziny, na YouTube i na Reels/Shorts oraz jak z 1 434 nagrań powstał film na 12 minut.
 kicker: Poradnik · Film z wakacji
 date: 2026-12-08
+updated: 2026-12-26
 foto: monument-valley
-foto_alt: Monument Valley, jedno z 1 434 nagrań z naszego wyjazdu
+foto_alt: Monument Valley, jedno z 1 434 nagrań z naszego wyjazdu
 pair: how-long-should-a-travel-video-be
 ---
 
@@ -65,7 +66,7 @@ Wyższy limit nie znaczy, że trzeba go wykorzystać. Zwarty, 30–60-sekundowy 
 5. **Obejrzyj całość raz, bez zatrzymywania.** Tam, gdzie ręka sięga po telefon – tnij.
 6. **Zrób dwie wersje.** Długi film do rodzinnego archiwum i krótki skrót na social media. Jeden film do obu celów kończy się 25-minutowym materiałem, którego nikt nie dogląda.
 
-[[foto grand-canyon|Wielki Kanion z helikoptera, jedno z naszych 1 434 nagrań]]
+[[foto grand-canyon|Wielki Kanion z helikoptera, jedno z naszych 1 434 nagrań]]
 
 ## Kiedy dłuższy film ma sens
 
@@ -75,7 +76,7 @@ Są dobre powody, żeby film był dłuższy: wyjazd życia, archiwum, które dzi
 
 ## Niech długością zajmie się program
 
-Wybieranie sekund z godzin nagrań to najwolniejsza część i dokładnie ją zautomatyzowałem w **Montaroo** – aplikacji na Windows do filmów z wyjazdów, którą tworzę. Wskazujesz folder, wybierasz, ile ma trwać film, a program wybiera najlepsze momenty, trzyma kolejność wyjazdu, dzieli film na rozdziały według dni i tnie do muzyki. Działa **offline**, bez wysyłania rodzinnych nagrań do chmury. Darmowa beta na Windows rusza na początku 2027 roku; potem jednorazowa opłata, bez subskrypcji.
+Wybieranie sekund z godzin nagrań to najwolniejsza część i dokładnie ją zautomatyzowałem w **[Montaroo](/pl/)** – aplikacji na Windows do filmów z wyjazdów, którą tworzę. Wskazujesz folder, wybierasz, ile ma trwać film, a program wybiera najlepsze momenty, trzyma kolejność wyjazdu, dzieli film na rozdziały według dni i tnie do muzyki. Działa **offline**, bez wysyłania rodzinnych nagrań do chmury. Darmowa beta na Windows jest już do pobrania; później jednorazowa opłata, bez subskrypcji.
 
 ## Najczęstsze pytania
 

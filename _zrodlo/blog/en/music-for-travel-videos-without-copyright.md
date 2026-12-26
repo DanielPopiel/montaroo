@@ -70,7 +70,7 @@ Legal is only half of it. The other half is whether the music actually works und
 
 ## How Montaroo handles music
 
-Finding a track, checking its licence and then cutting the footage to its beat is the slow part. In **Montaroo**, the Windows app for trip films I am building, music comes with the app: over 600 tracks sorted by mood and tempo, which you can go through with a quick yes/no. The app then cuts the trip footage to the beat of the chosen music. It works offline, on your PC. The free beta for Windows is available now; later there will be a one-time payment, no subscription.
+Finding a track, checking its licence and then cutting the footage to its beat is the slow part. In **[Montaroo](/)**, the Windows app for trip films I am building, music comes with the app: over 600 tracks sorted by mood and tempo, which you can go through with a quick yes/no. The app then cuts the trip footage to the beat of the chosen music. It works offline, on your PC. The free beta for Windows is available now; later there will be a one-time payment, no subscription.
 
 If you are also wondering how long the film should be, read our [guide to travel video length](/blog/how-long-should-a-travel-video-be/), and for the whole edit, the [step-by-step guide to editing a travel video](/blog/how-to-edit-a-travel-video/).
 

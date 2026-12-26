@@ -1,6 +1,6 @@
 User-agent: *
 Disallow: /_zrodlo/
 Disallow: /warianty/
-Disallow: /kampania/zrodlo/
+Disallow: /kampania/
 
 Sitemap: https://montaroo.com/sitemap.xml

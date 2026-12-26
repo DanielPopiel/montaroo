@@ -25,7 +25,7 @@ AV = os.path.join(ROOT, 'assets', 'video')
 # ---------- napisy strony (EN / PL) ----------
 PAGE = {
  'en': dict(
-   title='Montaroo · Turn your trip clips into a film',
+   title='Automatic Travel Video Editor for Windows · Montaroo',
    desc='Montaroo turns your GoPro, DJI and phone clips into a finished travel film: best moments, cuts on the beat, chapters, a route map. Offline, on your Windows PC. Free beta.',
    k='Free beta · Windows', h='Turn your trip clips into a film. <em>Automatically.</em>',
    lead='Drop in the folder of GoPro, DJI and phone clips. Montaroo watches every one, picks the best moments and cuts them to the music, with chapters, a route map and titles. Offline, on your Windows PC.',
@@ -35,7 +35,7 @@ PAGE = {
    cap='<b>Our 10-day USA road trip</b> · 1,434 clips → one 20-second film',
    poster_alt='Frame from the film Montaroo made from 1,434 road-trip clips'),
  'pl': dict(
-   title='Montaroo · Zamień nagrania z podróży w film',
+   title='Automatyczny montaż filmów z podróży na Windows · Montaroo',
    desc='Montaroo zamienia nagrania z GoPro, DJI i telefonu w gotowy film z podróży: najlepsze momenty, cięcia do rytmu, rozdziały, mapa trasy. Offline, na twoim komputerze z Windows. Darmowa beta.',
    k='Darmowa beta · Windows', h='Zamień nagrania z podróży w film. <em>Automatycznie.</em>',
    lead='Wrzuć folder z nagraniami z GoPro, DJI i telefonu. Montaroo ogląda każde, wybiera najlepsze momenty i tnie je do muzyki, z rozdziałami, mapą trasy i napisami. Offline, na twoim komputerze z Windows.',
@@ -161,6 +161,24 @@ def fonty(pre):
     return '\n'.join(x.replace('PRE/', pre) for x in m)
 
 
+def dane_ld(lang):
+    """schema.org strony głównej. Bez ocen i opinii, dopóki nie ma prawdziwych. PO STARCIE SPRZEDAŻY zmienić offers."""
+    S = 'https://montaroo.com/'; P = PAGE[lang]; adres = S if lang == 'en' else S + 'pl/'
+    cechy = {'en': ['Automatic editing of a whole trip from a folder of clips and photos', 'Picks the best moments from GoPro, DJI and phone footage',
+                    'Cuts to the beat of the music', 'Chapters by day, place titles and an animated route map', 'Works offline, footage is not uploaded', 'Export up to 4K'],
+             'pl': ['Automatyczny montaż całego wyjazdu z folderu nagrań i zdjęć', 'Wybór najlepszych momentów z GoPro, DJI i telefonu',
+                    'Cięcia w rytm muzyki', 'Rozdziały na dni, nazwy miejsc i animowana mapa trasy', 'Działa offline, nagrania nie są nigdzie wysyłane', 'Eksport do 4K']}[lang]
+    return json.dumps({'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Organization', '@id': S + '#org', 'name': 'Montaroo', 'url': S, 'email': 'hello@montaroo.com',
+         'logo': S + 'brand/logo/png/montaroo-znak-kolor-512.png', 'founder': {'@type': 'Person', 'name': 'Daniel Popiel'},
+         'sameAs': ['https://www.instagram.com/montarooapp/', 'https://www.youtube.com/@montarooapp']},
+        {'@type': 'WebSite', '@id': S + '#site', 'name': 'Montaroo', 'url': S, 'inLanguage': ['en', 'pl'], 'publisher': {'@id': S + '#org'}},
+        {'@type': 'SoftwareApplication', '@id': S + '#app', 'name': 'Montaroo', 'url': adres, 'description': P['desc'], 'inLanguage': ['en', 'pl'],
+         'applicationCategory': 'MultimediaApplication', 'operatingSystem': 'Windows 10, Windows 11', 'featureList': cechy,
+         'image': S + 'assets/og.jpg', 'screenshot': S + 'assets/blog/foto/app/edytor.jpg', 'publisher': {'@id': S + '#org'},
+         'offers': {'@type': 'Offer', 'price': 0, 'priceCurrency': 'PLN' if lang == 'pl' else 'USD', 'availability': 'https://schema.org/InStock'}}]}, ensure_ascii=False)
+
+
 def strona(lang):
     L = bs.T[lang]; P = PAGE[lang]; pre = L['pre']
     px_css, cb_html, px_js = bs.pixel_parts(L)
@@ -190,8 +208,12 @@ def strona(lang):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{P['title']}</title>
 <meta name="description" content="{P['desc']}">
+<link rel="canonical" href="https://montaroo.com/{'' if lang == 'en' else 'pl/'}">
 <link rel="alternate" hreflang="en" href="https://montaroo.com/">
 <link rel="alternate" hreflang="pl" href="https://montaroo.com/pl/">
+<link rel="alternate" hreflang="x-default" href="https://montaroo.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Montaroo"><meta property="og:locale" content="{'en_US' if lang == 'en' else 'pl_PL'}">
+<meta property="og:url" content="https://montaroo.com/{'' if lang == 'en' else 'pl/'}">
 <meta property="og:title" content="{P['title']}">
 <meta property="og:description" content="{P['desc']}">
 <meta property="og:image" content="https://montaroo.com/assets/og.jpg">
@@ -205,6 +227,7 @@ def strona(lang):
 <style>{fonty(pre)}</style>
 <link rel="stylesheet" href="{hb}historia.css?v={v['historia.css']}"><link rel="stylesheet" href="{hb}haczyk.css?v={v['haczyk.css']}">
 <style>{EXTRA_CSS}{px_css}</style>
+<script type="application/ld+json">{dane_ld(lang)}</script>
 </head>
 <body class="ef-historia">
 <header class="top"><a href="./" aria-label="montaroo">{logo}</a><a class="lang" href="{L['other']}" hreflang="{'pl' if lang == 'en' else 'en'}">{L['other_label']}</a></header>

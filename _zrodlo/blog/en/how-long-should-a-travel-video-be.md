@@ -4,6 +4,7 @@ seo_title: How long should a travel video be? (Film, YouTube, Reels – 2026)
 desc: The right length for a travel video depends on who watches it. Practical lengths for a family trip film, YouTube and Reels/Shorts, plus how 1,434 clips became a 12-minute film.
 kicker: Guide · Travel video
 date: 2026-12-08
+updated: 2026-12-26
 foto: monument-valley
 foto_alt: Monument Valley, one of the 1,434 clips from our trip
 pair: ile-powinien-trwac-film-z-wakacji
@@ -75,7 +76,7 @@ There are good reasons to go longer: a once-in-a-lifetime trip, a family archive
 
 ## Let the software handle the length
 
-Choosing seconds from hours of footage is the slow part, and it’s exactly what I automated in **Montaroo**, a Windows app I’m building for trip films. You point it at the folder, choose how long the film should be, and it picks the best moments, keeps the trip in order, splits it into chapters by day and cuts it to the music. It runs **offline**, with no uploading of your family videos. The free beta opens for Windows in early 2027; after that it will be a one-time purchase, with no subscription.
+Choosing seconds from hours of footage is the slow part, and it’s exactly what I automated in **[Montaroo](/)**, a Windows app I’m building for trip films. You point it at the folder, choose how long the film should be, and it picks the best moments, keeps the trip in order, splits it into chapters by day and cuts it to the music. It runs **offline**, with no uploading of your family videos. The free beta for Windows is available now; later it will be a one-time purchase, with no subscription.
 
 ## FAQ
 

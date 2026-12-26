@@ -36,14 +36,27 @@ def ulepsz(s, lang='pl', pre='../', v2='1', podglad=False):
  <p class="pzm">{T['pzm']}</p>
 </section>'''
 
-    EXTRA = f'''
+    import build_blog as bb   # poradniki z bloga: linki ze strony głównej pomagają Google znaleźć każdy wpis
+    linki = ''.join(f'<li><a href="{bb.T[lang]["base"]}{w["slug"]}/">{w["title"]}</a></li>' for w in bb.czytaj_wpisy(lang))
+    JAK = f'''
+<section class="nx jak">
+ {T['jak']}
+</section>'''
+    PORADY = f'''
+<section class="nx porady">
+ <p class="k">{T['por2_k']}</p>
+ <h2>{T['por2_h']}</h2>
+ <ul>{linki}</ul>
+</section>'''
+
+    EXTRA = f'''{JAK}
 <section class="nx kto">
  <img src="{P}assets/mail/m3-list.jpg" alt="{T['kto_alt']}" loading="lazy">
  <div>{T['kto']}</div>
 </section>{POR}
 <section class="nx faq">
  {T['faq']}
-</section>
+</section>{PORADY}
 <dialog id="fd"><button type="button" id="fdx" aria-label="{T['zamknij']}">×</button><video controls playsinline preload="none" poster="{P}assets/video/film-20s-16x9-v2.jpg" src="{P}assets/video/film-20s-16x9-v2.mp4"></video></dialog>
 <style>
 .kh{{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(110% 120% at 50% 40%,#14302aee 0%,#0d1a16f2 60%,#070c0af7 100%);color:#F4E9D6;border-radius:inherit;transition:opacity .45s}}
@@ -76,6 +89,13 @@ def ulepsz(s, lang='pl', pre='../', v2='1', podglad=False):
 .cta2{{display:block;text-align:center;margin-top:22px;background:var(--ochra);color:#FFFBF4;font:700 17px Inter,sans-serif;padding:16px;border-radius:14px;text-decoration:none}}
 #fd{{border:0;padding:0;background:#000;border-radius:14px;max-width:min(92vw,1000px)}}#fd::backdrop{{background:#000c}}#fd video{{display:block;width:100%;max-height:85vh}}
 #fdx{{position:absolute;right:8px;top:6px;z-index:2;background:#000a;color:#fff;border:0;font-size:26px;width:40px;height:40px;border-radius:50%}}
+.jak{{border-top:1px solid #10251F14}}.jak ol{{margin:18px 0 0;padding:0;list-style:none;counter-reset:k;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 36px}}
+.jak li{{counter-increment:k;position:relative;padding-left:44px;color:var(--cichy);font:16px/1.6 Inter,sans-serif}}
+.jak li::before{{content:counter(k);position:absolute;left:0;top:0;font:800 26px/1.1 Gabarito,sans-serif;color:var(--akcent)}}.jak li b{{display:block;color:var(--noc)}}
+.jak .krot{{max-width:68ch;font-size:17px}}
+.porady ul{{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px}}
+.porady li{{border-top:1px solid #10251F14}}.porady a{{display:block;padding:14px 0;color:var(--noc);font:600 16px/1.4 Inter,sans-serif;text-decoration:none}}.porady a:hover{{color:var(--akcent);text-decoration:underline;text-underline-offset:3px}}
+@media(max-width:700px){{.jak ol,.porady ul{{grid-template-columns:1fr}}}}
 .lm{{display:none}}@media(max-width:900px){{.lm{{display:block;order:3;margin:-6px 0 14px;font:400 17px/1.45 Inter,sans-serif;color:var(--cichy)}}.lm b{{color:var(--noc)}}.wl{{order:4;margin-bottom:20px}}.scena{{order:5}}.lead{{order:6}}.chips{{order:7}}}}
 @media(max-width:600px){{body:has(.cb.on){{padding-top:84px}}}}
 @media(max-width:900px){{.kto{{grid-template-columns:1fr;gap:20px}}.nx{{padding-top:30px;padding-bottom:30px}}}}
@@ -140,6 +160,14 @@ TXT = {
  <details><summary>Jaki komputer jest potrzebny?</summary><p>Windows 10 lub 11 (64-bit), przeglądarka Chrome albo Edge i kilka GB wolnego miejsca na projekty. Karta graficzna przyspiesza zapis filmu, ale nie jest wymagana. W becie do 31.01.2027 wszystko jest odblokowane, także 4K.</p></details>
  <details><summary>Czy moje nagrania gdzieś wysyłacie?</summary><p>Nie. Montaroo działa offline – nagrania nie opuszczają twojego komputera.</p></details>
  <a class="cta2" href="#wl-e">Pobierz za darmo</a>""",
+  jak="""<p class="k">Jak to działa</p>
+ <h2>Program do automatycznego montażu filmów z podróży</h2>
+ <p class="krot">Montaroo to program na Windows 10 i 11, który sam montuje film z całego wyjazdu. Zamiast układać klipy na osi czasu, wskazujesz folder z nagraniami i zdjęciami, a dostajesz gotowy film, w którym wszystko możesz jeszcze zmienić.</p>
+ <ol><li><b>Wskazujesz folder</b>GoPro, dron DJI, telefony całej rodziny i zdjęcia – wszystko razem, nawet ponad tysiąc plików.</li>
+ <li><b>Montaroo ogląda każde nagranie</b>Ocenia ostrość, światło, ruch i twarze i wybiera sekundy, które warto pokazać.</li>
+ <li><b>Tnie do muzyki</b>Dobiera utwory i układa cięcia w ich rytm, dzień po dniu, w kolejności wyjazdu.</li>
+ <li><b>Poprawiasz i zapisujesz</b>Rozdziały, nazwy miejsc i mapa trasy są już gotowe. Zmieniasz, co chcesz, i zapisujesz film do 4K albo pionowy na Reels.</li></ol>""",
+  por2_k='Poradniki', por2_h='Jak zrobić dobry film z wyjazdu',
   zamknij='Zamknij',
   kh='<p class="k1">10 dni w USA · 1&nbsp;434 nagrania</p><p class="k2">Co z tego zrobi <em>Montaroo?</em></p><button type="button" data-d="1">▶ Pokaż z dźwiękiem</button><button type="button" class="k3" data-d="0">bez dźwięku</button>',
   lot='Ten rok: setki nagrań. <em>Żadnego filmu.</em>'),
@@ -174,6 +202,14 @@ TXT = {
  <details><summary>What computer do I need?</summary><p>Windows 10 or 11 (64-bit), Chrome or Edge, and a few GB of free space for projects. A graphics card speeds up saving the film but isn’t required. In the beta everything is unlocked until 31 Jan 2027, 4K included.</p></details>
  <details><summary>Do you upload my clips anywhere?</summary><p>No. Montaroo works offline, your clips never leave your computer.</p></details>
  <a class="cta2" href="#wl-e">Download free</a>""",
+  jak="""<p class="k">How it works</p>
+ <h2>An automatic video editor for whole trips</h2>
+ <p class="krot">Montaroo is a Windows 10 and 11 app that edits a film of your whole trip by itself. Instead of arranging clips on a timeline, you point it at a folder of videos and photos and get a finished film, with everything still open to change.</p>
+ <ol><li><b>Point it at a folder</b>GoPro, DJI drone, everyone’s phones and photos, all together. A thousand files is fine.</li>
+ <li><b>Montaroo watches every clip</b>It checks sharpness, light, movement and faces, and picks the seconds worth showing.</li>
+ <li><b>It cuts to the music</b>It chooses the tracks and places the cuts on the beat, day by day, in the order of the trip.</li>
+ <li><b>Adjust and save</b>Chapters, place titles and the route map are already in. Change what you like, then save in up to 4K or vertical for Reels.</li></ol>""",
+  por2_k='Guides', por2_h='How to make a trip film worth watching',
   zamknij='Close',
   kh='<p class="k1">10 days in the USA · 1,434 clips</p><p class="k2">What will <em>Montaroo</em> make of it?</p><button type="button" data-d="1">▶ Play with sound</button><button type="button" class="k3" data-d="0">without sound</button>',
   lot='This year: hundreds of clips. <em>No film.</em>'),

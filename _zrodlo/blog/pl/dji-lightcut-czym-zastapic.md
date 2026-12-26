@@ -1,9 +1,10 @@
 ---
 title: DJI LightCut bez aktualizacji. Czym teraz montować nagrania z drona i Osmo
-seo_title: DJI LightCut – koniec aktualizacji (2026). Czym zastąpić na PC i telefonie
+seo_title: DJI LightCut na PC? Koniec aktualizacji (2026) – czym go zastąpić
 desc: We wrześniu 2026 DJI zakończyło aktualizacje i rozwój LightCut. Co to oznacza, co DJI poleca zamiast niego i jak zmontować cały wyjazd z drona na komputerze z Windows.
 kicker: DJI · Nagrania z drona
 date: 2026-12-01
+updated: 2026-12-26
 foto: dron-nad-droga
 foto_alt: Ujęcie z drona: nasza rodzina na drodze do Monument Valley
 pair: dji-lightcut-alternative
@@ -34,7 +35,7 @@ Montaż tego na telefonie jest nierealny. W programie z osią czasu jest realny,
 
 [[cta]]
 
-[[foto grand-canyon|Wielki Kanion z helikoptera, jedno z naszych 1 434 nagrań]]
+[[foto grand-canyon|Wielki Kanion z helikoptera, jedno z naszych 1 434 nagrań]]
 
 ## Co na komputerze z Windows
 
@@ -57,11 +58,11 @@ Szukaj montażu automatycznego, który:
 
 ## Co zbudowałem do tego: Montaroo
 
-Jestem pilotem liniowym, więc ujęcia z powietrza to moja słabość. Po tym wyjeździe chciałem film, w którym każdy dzień otwiera ujęcie z drona, tytuł leży na szerokim kadrze z góry, a wszystko jest pocięte do muzyki. Nie znalazłem programu na komputer, który zrobi to z całego wyjazdu, więc napisałem **Montaroo**.
+Jestem pilotem liniowym, więc ujęcia z powietrza to moja słabość. Po tym wyjeździe chciałem film, w którym każdy dzień otwiera ujęcie z drona, tytuł leży na szerokim kadrze z góry, a wszystko jest pocięte do muzyki. Nie znalazłem programu na komputer, który zrobi to z całego wyjazdu, więc napisałem **[Montaroo](/pl/)**.
 
 Dajesz mu folder ze wszystkim: dron, Osmo, GoPro, telefony. Montaroo ogląda każde nagranie, układa dni po kolei, wybiera najlepsze momenty, tnie do rytmu i dodaje rozdziały na dni, mapę trasy i nazwy miejsc. Działa offline na Windows, bez konta.
 
-Beta jest darmowa i startuje na początku 2027. Po premierze Montaroo będzie płatne jednorazowo, bez subskrypcji.
+Darmową betę możesz [pobrać już teraz](/pl/). Po premierze Montaroo będzie płatne jednorazowo, bez subskrypcji.
 
 ## Najczęstsze pytania
 

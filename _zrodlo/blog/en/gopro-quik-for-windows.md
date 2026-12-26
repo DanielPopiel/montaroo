@@ -1,9 +1,10 @@
 ---
 title: GoPro Quik for Windows doesn’t exist. Here’s what to use instead
-seo_title: GoPro Quik for Windows (2026): it was cancelled, here’s what to use instead
+seo_title: GoPro Quik for PC (Windows 10/11): cancelled, what to use instead
 desc: GoPro cancelled the Windows version of Quik and retired the Mac app. What that means for your footage, and which PC editors actually fill the gap for a full trip.
 kicker: GoPro · Windows
 date: 2026-12-01
+updated: 2026-12-26
 foto: kokpit-helikoptera
 foto_alt: Helicopter cockpit over the Grand Canyon, filmed on our US trip
 pair: gopro-quik-na-komputer
@@ -61,13 +62,13 @@ What to look for if you want the app to do the work:
 
 ## What I use: Montaroo (full disclosure, I built it)
 
-I’m an airline pilot, and I had the Quik problem for years: lots of GoPro, drone and phone footage, a Windows PC, no time for a timeline. So I wrote **Montaroo**, a Windows app that edits a whole trip for you.
+I’m an airline pilot, and I had the Quik problem for years: lots of GoPro, drone and phone footage, a Windows PC, no time for a timeline. So I wrote **[Montaroo](/)**, a Windows app that edits a whole trip for you.
 
 You point it at a folder. It watches every clip, keeps the trip in chronological order, picks the best moments, cuts them to the beat of the music and adds chapters by day, a route map and place titles. It runs **offline**: no account, and your clips never leave your computer. Our 10-day road trip through the US national parks was **1,434 clips**. Montaroo turned them into a film we actually watch.
 
 It is not a replacement for DaVinci Resolve if you love colour grading. It is a replacement for the evening you never find.
 
-Montaroo is in a free beta for Windows, starting in early 2027. After launch it will be a one-time purchase, no subscription.
+The free Windows beta is out now and you can [download it here](/). After launch it will be a one-time purchase, no subscription.
 
 ## FAQ
 

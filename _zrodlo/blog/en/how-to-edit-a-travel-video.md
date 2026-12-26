@@ -78,7 +78,7 @@ Export in the resolution you filmed (4K if most of your footage is 4K), keep the
 
 ## The shortcut: let the computer do steps 3 to 6
 
-Steps 3–6 are where the hours go. That is exactly the part I automated. I’m an airline pilot, I fly a Boeing 737, and after years of unedited trips I built **Montaroo**, a Windows app that does this workflow for you.
+Steps 3–6 are where the hours go. That is exactly the part I automated. I’m an airline pilot, I fly a Boeing 737, and after years of unedited trips I built **[Montaroo](/)**, a Windows app that does this workflow for you.
 
 You give it the folder. Montaroo watches every clip, keeps the trip in chronological order, picks the best moments, cuts them to the music, and adds chapters by day, a route map and place titles. It runs **offline**: no account, no uploading your family videos anywhere. You still decide: you can swap shots, make it shorter or longer, and change the music.
 

@@ -1,9 +1,10 @@
 ---
 title: DJI LightCut is no longer updated. What drone and Osmo owners can use now
-seo_title: DJI LightCut alternative (2026): updates ended, what to use on PC and phone
+seo_title: DJI LightCut for PC? Updates ended (2026) – what to use instead
 desc: DJI ended updates and feature maintenance for LightCut in September 2026. What that means, what DJI recommends instead, and how to edit a whole trip of drone footage on a Windows PC.
 kicker: DJI · Drone footage
 date: 2026-12-01
+updated: 2026-12-26
 foto: dron-nad-droga
 foto_alt: Drone shot of our family on the road to Monument Valley
 pair: dji-lightcut-czym-zastapic
@@ -57,11 +58,11 @@ Look for an automatic editor that can:
 
 ## What I built for this: Montaroo
 
-I’m an airline pilot, so aerial footage is a bit of an obsession. After that road trip I wanted a film where the drone shots open each day, the title sits on a wide aerial, and everything is cut to the music. I couldn’t find a desktop app that did that for a whole trip, so I built **Montaroo**.
+I’m an airline pilot, so aerial footage is a bit of an obsession. After that road trip I wanted a film where the drone shots open each day, the title sits on a wide aerial, and everything is cut to the music. I couldn’t find a desktop app that did that for a whole trip, so I built **[Montaroo](/)**.
 
 You give it the folder with everything: drone, Osmo, GoPro, phones. Montaroo watches every clip, keeps the days in order, picks the best moments, cuts to the beat and adds chapters by day, a route map and place titles. It works offline on Windows, with no account.
 
-The beta is free and starts in early 2027. After launch Montaroo will be a one-time purchase, no subscription.
+The free beta is out now and you can [download it here](/). After launch Montaroo will be a one-time purchase, no subscription.
 
 ## FAQ
 

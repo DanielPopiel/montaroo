@@ -5,7 +5,7 @@ oraz robots.txt i sitemap.xml.
 Uruchom z katalogu repozytorium:  python _zrodlo/build_legal.py
 Treść jest w słowniku DOCS (zwykły HTML w akapitach). Przy zmianie treści podbij UPDATED.
 """
-import os, re, sys
+import os, re, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_soon as bs
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -238,13 +238,13 @@ if __name__ == '__main__':
         open(out, 'w', encoding='utf-8').write(page(doc, lang))
         print('ok', out)
     open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(
-        'User-agent: *\nDisallow: /_zrodlo/\nDisallow: /warianty/\nDisallow: /kampania/zrodlo/\n\nSitemap: https://montaroo.com/sitemap.xml\n')
+        'User-agent: *\nDisallow: /_zrodlo/\nDisallow: /warianty/\nDisallow: /kampania/\n\nSitemap: https://montaroo.com/sitemap.xml\n')
     pages = [('https://montaroo.com/', 'https://montaroo.com/pl/')] + \
             [(url(d, 'en'), url(d, 'pl')) for d in ('privacy', 'eula')]
     items = []
     for en, pl in pages:
         for loc in (en, pl):
-            items.append(f'''<url><loc>{loc}</loc><lastmod>{ISO}</lastmod>
+            items.append(f'''<url><loc>{loc}</loc><lastmod>{datetime.date.today().isoformat() if loc in pages[0] else PRYW['iso'] if 'pryw' in loc or 'privacy' in loc else ISO}</lastmod>
  <xhtml:link rel="alternate" hreflang="en" href="{en}"/><xhtml:link rel="alternate" hreflang="pl" href="{pl}"/></url>''')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

@@ -194,6 +194,7 @@ def szkielet(L, lang, *, title, desc, canon, alt_pairs, og_img, ld, body, otype=
     logo = re.sub(r'<title>.*?</title>', '', logo).replace('<svg ', '<svg class="logo" role="img" aria-label="montaroo" ', 1)
     px_css, cb_html, px_js = bs.pixel_parts(bs.T[lang])
     alts = ''.join(f'<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in alt_pairs)
+    if len(alt_pairs) > 1: alts += f'<link rel="alternate" hreflang="x-default" href="{dict(alt_pairs)["en"]}">'
     other_url = dict(alt_pairs).get('pl' if lang == 'en' else 'en', SITE + T['pl' if lang == 'en' else 'en']['base'])
     legal = bs.T[lang].get('legal', '')
     return f'''<!doctype html>
@@ -237,6 +238,19 @@ def foto_tlo(foto, W, H, ciemne=0.78):
     maska = Image.linear_gradient('L').rotate(90).resize((W, H))  # ciemniej z lewej, pod tytułem
     ciemny = Image.new('RGB', (W, H), '#10251F')
     return Image.composite(ciemny, src, maska.point(lambda v: int(255 * (0.35 + ciemne * 0.55 * v / 255))))
+
+
+def hero_img(foto, alt):
+    """główne zdjęcie wpisu: lekki WebP w dwóch rozmiarach (telefon / komputer), JPG w zapasie"""
+    from PIL import Image
+    d = os.path.join(ROOT, 'assets', 'blog', 'foto'); src = Image.open(os.path.join(d, foto + '.jpg')).convert('RGB')
+    zest = []
+    for sz in (720, 1280):
+        p = os.path.join(d, f'{foto}-{sz}.webp'); zest.append(f'/assets/blog/foto/{foto}-{sz}.webp {sz}w')
+        if not os.path.exists(p): src.resize((sz, round(src.height * sz / src.width)), Image.LANCZOS).save(p, 'WEBP', quality=76, method=6)
+    a = esc(alt)
+    return (f'<figure class="foto"><picture><source type="image/webp" srcset="{", ".join(zest)}" sizes="(max-width:1120px) 92vw, 1040px">'
+            f'<img src="/assets/blog/foto/{foto}.jpg" alt="{a}" width="1280" height="720" fetchpriority="high"></picture><figcaption>{a}</figcaption></figure>')
 
 
 def karta_obraz(foto, kicker, out):
@@ -398,7 +412,7 @@ def buduj():
                 'image': w['og'], 'datePublished': w['date'], 'dateModified': w.get('updated', w['date']), 'inLanguage': lang,
                 'mainEntityOfPage': url,
                 'author': {'@type': 'Person', 'name': L['by'], 'jobTitle': L['by_role'], 'url': SITE + L['home']},
-                'publisher': {'@type': 'Organization', 'name': 'Montaroo', 'url': SITE + '/', 'logo': {'@type': 'ImageObject', 'url': SITE + '/brand/logo/png/montaroo-znak-kolor-512.png'}},
+                'publisher': {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Montaroo', 'url': SITE + '/', 'logo': {'@type': 'ImageObject', 'url': SITE + '/brand/logo/png/montaroo-znak-kolor-512.png'}},
             }, {
                 '@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
                     {'@type': 'ListItem', 'position': 1, 'name': 'Montaroo', 'item': SITE + L['home']},
@@ -407,7 +421,7 @@ def buduj():
             if faq: ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': faq})
             daty = f"<time datetime=\"{w['date']}\">{L['fmt'](w['date_d'])}</time>"
             if w['upd_d'] > w['date_d']: daty += f" · {L['upd']} <time datetime=\"{w['updated']}\">{L['fmt'](w['upd_d'])}</time>"
-            inne = [x for x in wpisy if x is not w][:3]
+            i0 = wpisy.index(w); inne = [wpisy[(i0 + k) % len(wpisy)] for k in range(1, min(4, len(wpisy)))]   # po kole: każdy wpis dostaje tyle samo linków
             karty = ''.join(karta(x, L, 'h3') for x in inne)
             toc_html = ''.join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc if t not in ('FAQ', 'Najczęstsze pytania'))
             body_html = f'''<main class="wrap">
@@ -417,7 +431,7 @@ def buduj():
   <p class="lead">{w['desc']}</p>
   <div class="meta"><img src="/brand/logo/png/montaroo-znak-kolor-ciemne-64.png" alt="" width="36" height="36"><span>{L['by']}</span><span>{daty}</span><span>{mins} {L['read']}</span></div>
  </div>
- {f'<figure class="foto"><img src="/assets/blog/foto/{w["foto"]}.jpg" alt="{esc(w.get("foto_alt", ""))}" width="1280" height="720" fetchpriority="high"><figcaption>{esc(w.get("foto_alt", ""))}</figcaption></figure>' if w.get('foto') else ''}
+ {hero_img(w['foto'], w.get('foto_alt', '')) if w.get('foto') else ''}
  <div class="lay">
   <article class="prose">
 {body}

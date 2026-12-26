@@ -78,7 +78,7 @@ Eksportuj w rozdzielczości, w której nagrywałeś (4K, jeśli większość mat
 
 ## Skrót: niech komputer zrobi kroki 3–6
 
-Kroki 3–6 zjadają najwięcej godzin. I właśnie tę część zautomatyzowałem. Jestem pilotem liniowym, latam Boeingiem 737, i po latach niezmontowanych wyjazdów napisałem **Montaroo**, program na Windows, który robi to za ciebie.
+Kroki 3–6 zjadają najwięcej godzin. I właśnie tę część zautomatyzowałem. Jestem pilotem liniowym, latam Boeingiem 737, i po latach niezmontowanych wyjazdów napisałem **[Montaroo](/pl/)**, program na Windows, który robi to za ciebie.
 
 Wskazujesz folder. Montaroo ogląda każde nagranie, zachowuje kolejność wyjazdu, wybiera najlepsze momenty, tnie je do muzyki i dodaje rozdziały na dni, mapę trasy i nazwy miejsc. Działa **offline**: bez konta i bez wysyłania rodzinnych nagrań na cudze serwery. Decyzje dalej należą do ciebie: możesz podmienić ujęcia, skrócić albo wydłużyć film i zmienić muzykę.
 

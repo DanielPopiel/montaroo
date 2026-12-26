@@ -4,6 +4,7 @@ seo_title: GoPro Quik na komputer z Windows (2026) – czy jest i czym go zastą
 desc: GoPro anulowało wersję Quik na Windows i wycofało aplikację na Maca. Co to znaczy dla twoich nagrań i które programy na PC naprawdę zastąpią Quik przy całym wyjeździe.
 kicker: GoPro · Windows
 date: 2026-12-01
+updated: 2026-12-26
 foto: kokpit-helikoptera
 foto_alt: Kokpit helikoptera nad Wielkim Kanionem, nagranie z naszego wyjazdu do USA
 pair: gopro-quik-for-windows
@@ -61,13 +62,13 @@ Na co patrzeć, jeśli program ma zrobić robotę za ciebie:
 
 ## Czego używam ja: Montaroo (uczciwie: to mój program)
 
-Jestem pilotem liniowym i przez lata miałem dokładnie ten problem: dużo nagrań z GoPro, drona i telefonów, komputer z Windows i zero czasu na oś czasu. Więc napisałem **Montaroo**, program na Windows, który montuje cały wyjazd za ciebie.
+Jestem pilotem liniowym i przez lata miałem dokładnie ten problem: dużo nagrań z GoPro, drona i telefonów, komputer z Windows i zero czasu na oś czasu. Więc napisałem **[Montaroo](/pl/)**, program na Windows, który montuje cały wyjazd za ciebie.
 
 Wskazujesz folder. Program ogląda każde nagranie, zachowuje chronologię wyjazdu, wybiera najlepsze momenty, tnie je do rytmu muzyki i dodaje rozdziały na dni, mapę trasy i nazwy miejsc. Działa **offline**: bez konta, nagrania nie opuszczają twojego komputera. Nasz 10-dniowy road trip po parkach narodowych USA to **1 434 nagrania**. Montaroo zrobiło z nich film, który naprawdę oglądamy.
 
 To nie jest zamiennik DaVinci Resolve, jeśli kochasz korekcję koloru. To zamiennik wieczoru, którego nigdy nie znajdujesz.
 
-Darmowa beta na Windows startuje na początku 2027. Po premierze Montaroo będzie płatne jednorazowo, bez subskrypcji.
+Darmową betę na Windows możesz [pobrać już teraz](/pl/). Po premierze Montaroo będzie płatne jednorazowo, bez subskrypcji.
 
 ## Najczęstsze pytania
 
