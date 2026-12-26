@@ -184,7 +184,7 @@ footer a{color:var(--cichy);text-underline-offset:3px}footer a:hover{color:var(-
 '''
 
 CF_TOKEN = 'b63677b599c84b64be9f2d2a1f5a0d60'   # identyfikator strony w Cloudflare Web Analytics (jawny, jest w kodzie strony); pusty = licznik wyłączony
-LICZ_ZAPISY = False   # True = zgłaszaj wysłany formularz bety jako „/klik-zapis”
+LICZ_ZAPISY = True   # True = zgłaszaj wysłany formularz bety jako „/klik-zapis”
 
 def licznik():
     """Licznik wejść bez cookies. cel('zapis') = wysłany formularz bety, liczony jako odsłona „/klik-zapis” (bez adresu e-mail)."""
