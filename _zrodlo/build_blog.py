@@ -303,6 +303,9 @@ GRAF = {
   'en': ('Free music for a travel video: how safe is it?', [('CC0 / public domain', 'no credit, no conditions'), ('Audio libraries in an app', 'safe inside that app or platform'), ('CC BY', 'free, but credit the artist'), ('CC BY-NC', 'not for monetised or business videos'), ('Your favourite hit', 'muted, blocked or claimed')]),
   'pl': ('Darmowa muzyka do filmu z wakacji: jak bezpieczna?', [('CC0 / domena publiczna', 'bez podpisu, bez warunków'), ('Biblioteka w aplikacji', 'bezpieczna w tej aplikacji lub serwisie'), ('CC BY', 'za darmo, ale podpisz autora'), ('CC BY-NC', 'nie do filmów zarabiających ani firmowych'), ('Twój ulubiony hit', 'wyciszenie, blokada albo roszczenie')])},
 }
+GRAF['dron']={
+  'en': ('Drone colour profile: which one for which edit?', [('Normal', 'ready to use, best for quick and automatic edits'), ('HLG', 'more dynamic range, needs an HDR-aware editor'), ('D-Log M', 'flat and grey until you add a LUT'), ('Official DJI LUT', 'one click back to natural colour'), ('Your own grade', 'the most control, the most time')]),
+  'pl': ('Profil koloru w dronie: który do jakiego montażu?', [('Normal', 'gotowy od razu, najlepszy do szybkiego i automatycznego montażu'), ('HLG', 'większa rozpiętość tonalna, wymaga programu z HDR'), ('D-Log M', 'płaski i szary, dopóki nie nałożysz LUT-a'), ('Oficjalny LUT DJI', 'jednym kliknięciem wraca naturalny kolor'), ('Własna korekcja', 'najwięcej kontroli i najwięcej czasu')])}
 KOL = ['#E2642A', '#F2B544', '#8FC3AE', '#5B8DEF', '#C77DBA']
 
 
@@ -317,7 +320,7 @@ def grafika(nazwa, lang):
             svg += f'<rect x="390" y="{y+8}" width="{sz}" height="44" rx="10" fill="{KOL[i]}"/>'
         h = 78 + 3 * 96 + 36
         svg = f'<text x="40" y="44" font-size="24" font-weight="700" fill="#F4E9D6">{esc(tyt)}</text>' + svg + f'<text x="40" y="{h-24}" font-size="19" fill="#8FC3AE">{esc(stopka)}</text>'
-    elif nazwa == 'licencje':
+    elif nazwa in ('licencje', 'dron'):
         tyt, rows = g; svg = f'<text x="40" y="44" font-size="22" font-weight="700" fill="#F4E9D6">{esc(tyt)}</text>'
         kol = ['#8FC3AE', '#5B8DEF', '#F2B544', '#E2642A', '#C77DBA']
         for i, (a, b) in enumerate(rows):
